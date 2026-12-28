@@ -1,0 +1,31 @@
+[project]
+name = "ai-agents-assignments"
+version = "0.1.0"
+description = "AI agents course assignments"
+requires-python = "==3.12.*"
+dependencies = [
+    "deepagents==0.6.8",
+    "langchain==1.3.4",
+    "langgraph==1.2.4",
+    "langchain-openai==1.2.2",
+    "python-pptx==1.0.2",
+    "python-dotenv>=1.2.2",
+    "ipykernel>=7.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+
+[tool.uv]
+# Keep the LangChain stack on the same versions as the course repo (commit f940128)
+constraint-dependencies = [
+    "langchain-core==1.4.2",
+    "langgraph-checkpoint==4.1.1",
+    "langgraph-prebuilt==1.1.0",
+    "langgraph-sdk==0.4.2",
+    "langsmith==0.8.11",
+    "langchain-anthropic==1.4.4",
+    "langchain-google-genai==4.2.4",
+    "openai==2.34.0",
+]

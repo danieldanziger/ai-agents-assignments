@@ -1,0 +1,259 @@
+{
+  "$defs": {
+    "Slide": {
+      "additionalProperties": false,
+      "description": "One slide. Besides the common fields, each type must fill in:\nbullets/concept: bullets | code: code, input, expected_output, output_kind |\nresult: output, output_kind, limitation, use_when | table: headers, rows |\ndiagram: steps | title/sources: nothing extra.",
+      "properties": {
+        "id": {
+          "description": "Slide id: s01, s02, ... in order.",
+          "pattern": "^s\\d{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "level": {
+          "description": "1-4 for the four levels, 0 for general slides.",
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Level",
+          "type": "integer"
+        },
+        "type": {
+          "enum": [
+            "title",
+            "bullets",
+            "concept",
+            "code",
+            "result",
+            "table",
+            "diagram",
+            "sources"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "notes": {
+          "description": "Speaker notes in Hebrew, 20-60 words (s01 may be shorter).",
+          "title": "Notes",
+          "type": "string"
+        },
+        "source_ids": {
+          "description": "Ids that exist in /sources.json.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "bullets": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bullets"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "depends_on": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Id of an earlier code slide this code builds on.",
+          "title": "Depends On"
+        },
+        "input": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input"
+        },
+        "expected_output": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Output"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "limitation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limitation"
+        },
+        "use_when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Use When"
+        },
+        "output_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "measured",
+                "illustrative"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "measured = really run; illustrative = example output.",
+          "title": "Output Kind"
+        },
+        "headers": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Headers"
+        },
+        "rows": {
+          "anyOf": [
+            {
+              "items": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rows"
+        },
+        "steps": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Steps"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "level",
+        "type",
+        "notes",
+        "source_ids"
+      ],
+      "title": "Slide",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "deck_title": {
+      "minLength": 1,
+      "title": "Deck Title",
+      "type": "string"
+    },
+    "language": {
+      "const": "he",
+      "title": "Language",
+      "type": "string"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/Slide"
+      },
+      "maxItems": 24,
+      "minItems": 20,
+      "title": "Slides",
+      "type": "array"
+    }
+  },
+  "required": [
+    "deck_title",
+    "language",
+    "slides"
+  ],
+  "title": "Outline",
+  "type": "object"
+}

@@ -1,0 +1,123 @@
+{
+  "round": 2,
+  "kind": "repair",
+  "output_name": "deck_v3.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s03",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s04",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s05",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s06",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s07",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s08",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s09",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s10",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s11",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s12",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s13",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s14",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "placeholder text left: '...'"
+    },
+    {
+      "check": "completeness",
+      "slide": "s19",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s20",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s21",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 14 words, must be 20-60"
+    }
+  ],
+  "changed_slides_since_last_build": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s19",
+    "s20",
+    "s21",
+    "s22"
+  ]
+}

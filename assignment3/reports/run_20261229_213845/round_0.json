@@ -1,0 +1,9 @@
+{
+  "round": 0,
+  "kind": "first build",
+  "output_name": "deck_v1.pptx",
+  "status": "ok",
+  "slide_count": 22,
+  "failed_checks": [],
+  "changed_slides_since_last_build": []
+}

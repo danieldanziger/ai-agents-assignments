@@ -1,0 +1,40 @@
+{
+  "round": 2,
+  "kind": "repair",
+  "output_name": "deck_v2.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s06",
+      "problem": "notes have 19 words, must be 20-60 (aim for 30-45)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s07",
+      "problem": "notes have 19 words, must be 20-60 (aim for 30-45)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s08",
+      "problem": "notes have 16 words, must be 20-60 (aim for 30-45)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s12",
+      "problem": "notes have 18 words, must be 20-60 (aim for 30-45)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s14",
+      "problem": "notes have 19 words, must be 20-60 (aim for 30-45)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s19",
+      "problem": "notes have 16 words, must be 20-60 (aim for 30-45)"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

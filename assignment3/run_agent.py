@@ -37,8 +37,8 @@ MAX_BUILDS = 1 + MAX_REPAIR_ROUNDS
 MODEL_CALLS_PER_ROUND = 40
 MODEL_CALLS_PER_RUN = 100
 MAX_MINUTES = 25
-PROVIDER_RETRIES = 2          # a busy / slow provider (429, 503, 504) gets the round retried after a pause
-RETRY_WAIT_SECONDS = 30
+PROVIDER_RETRIES = 3          # a busy / slow provider (429, 503, 504) gets the round retried after a pause
+RETRY_WAIT_SECONDS = 60
 TRANSIENT_ERRORS = ("429", "503", "504", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "DEADLINE_EXCEEDED")
 
 # Kept short on purpose: the rules are in the Skill, not here.
@@ -144,7 +144,9 @@ def make_limited_build_tool(recorder: RunRecorder):
                  "problem": f"build limit reached ({MAX_BUILDS} builds). Stop and report the remaining problems."}]}
         result = deck_builder.build_deck_in(WORKSPACE, spec_path, output_name)
         recorder.record_build(output_name, result)
-        return result
+        # a short to-do list, so the agent does not skip slides while repairing
+        slide_ids = {failure["slide"] for failure in result["failed_checks"] if failure["slide"]}
+        return result | {"slides_to_fix": sorted(slide_ids)}
 
     return build_deck
 

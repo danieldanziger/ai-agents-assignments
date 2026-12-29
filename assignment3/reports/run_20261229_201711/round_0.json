@@ -1,0 +1,135 @@
+{
+  "round": 0,
+  "kind": "first build",
+  "output_name": "deck_v1.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s02",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s03",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s04",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s05",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s06",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s07",
+      "problem": "notes have 14 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s08",
+      "problem": "notes have 11 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s09",
+      "problem": "notes have 14 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s10",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s11",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s12",
+      "problem": "notes have 14 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s13",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s14",
+      "problem": "notes have 14 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "placeholder text left: '...'"
+    },
+    {
+      "check": "completeness",
+      "slide": "s16",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s17",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s18",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s19",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s20",
+      "problem": "notes have 14 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s21",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 7 words, must be 20-60"
+    },
+    {
+      "check": "density",
+      "slide": "s03",
+      "problem": "a diagram step has 34 characters, limit 25"
+    },
+    {
+      "check": "density",
+      "slide": "s03",
+      "problem": "a diagram step has 39 characters, limit 25"
+    },
+    {
+      "check": "density",
+      "slide": "s18",
+      "problem": "a diagram step has 26 characters, limit 25"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

@@ -107,6 +107,21 @@ def mark_latin_words(text: str) -> str:
     return LATIN_WORD.sub(lambda match: LTR_MARK + match.group(0) + LTR_MARK, text)
 
 
+def fill_english_lines(frame, lines: list[str], size: int, color: RGBColor):
+    """Plain left-to-right English text (the sources list). No Hebrew settings at all."""
+    frame.word_wrap = True
+    for index, line in enumerate(lines):
+        paragraph = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
+        set_direction(paragraph, right_to_left=False)
+        paragraph.space_after = Pt(4)
+        run = paragraph.add_run()
+        run.text = line
+        run.font.size = Pt(size)
+        run.font.color.rgb = color
+        run.font.name = TEXT_FONT
+        run._r.get_or_add_rPr().set("lang", "en-US")
+
+
 def set_direction(paragraph, right_to_left: bool):
     paragraph._p.get_or_add_pPr().set("rtl", "1" if right_to_left else "0")
     paragraph.alignment = PP_ALIGN.RIGHT if right_to_left else PP_ALIGN.LEFT
@@ -143,13 +158,14 @@ def add_panel(slide, left, top, width, height, color, name, rounded=False):
     return panel
 
 
-def add_code_box(slide, left, top, width, height, text, name="code", size=CODE_SIZE):
+def add_code_box(slide, left, top, width, height, text, name="code", size=CODE_SIZE, wrap=False):
     box = add_panel(slide, left, top, width, height, PANEL, name)
     frame = box.text_frame
     frame.vertical_anchor = MSO_ANCHOR.TOP
     frame.margin_left = frame.margin_right = Inches(0.2)
     frame.margin_top = Inches(0.15)
     fill_text_frame(frame, text.rstrip("\n").split("\n"), size, WHITE, code=True)
+    frame.word_wrap = wrap  # real code never wraps; the small input/output boxes may
     return box
 
 
@@ -166,7 +182,7 @@ def add_frame(slide, slide_spec: dict, slide_number: int):
         add_progress_bar(slide, level)
     add_text(slide, 0.5, 0.65, 12.33, 0.9, slide_spec["title"], TITLE_SIZE, WHITE, bold=True, name="title")
     add_panel(slide, 10.63, 1.55, 2.2, 0.05, accent, "rule")
-    if slide_spec["source_ids"]:
+    if slide_spec["source_ids"] and slide_spec["type"] != "sources":
         # Hebrew label and English ids in separate boxes: mixing them in one line
         # made some viewers (WPS) shuffle the ids around.
         add_text(slide, 11.9, 6.95, 0.93, 0.35, "מקורות:", SMALL_SIZE, MIST, name="sources_label")
@@ -191,7 +207,8 @@ def draw_title(slide, slide_spec, outline):
     slide.background.fill.fore_color.rgb = NAVY
     add_text(slide, 0.5, 2.3, 12.33, 1.4, outline["deck_title"], 40, WHITE, bold=True, name="title")
     add_panel(slide, 10.63, 3.75, 2.2, 0.06, TEAL, "rule")
-    add_text(slide, 0.5, 4.0, 12.33, 1.0, slide_spec["title"], 22, MIST, name="subtitle")
+    if slide_spec["title"] != outline["deck_title"]:  # don't repeat the same line twice
+        add_text(slide, 0.5, 4.0, 12.33, 1.0, slide_spec["title"], 22, MIST, name="subtitle")
 
 
 def draw_bullets(slide, slide_spec, outline):
@@ -205,10 +222,10 @@ def draw_code(slide, slide_spec, outline):
     accent = LEVEL_COLORS[slide_spec["level"]]
     add_code_box(slide, 0.5, 1.9, 8.2, 4.85, slide_spec["code"], name="code")
     add_text(slide, 8.95, 1.85, 3.88, 0.4, "קלט", SMALL_SIZE + 2, accent, bold=True, name="input_label")
-    add_code_box(slide, 8.95, 2.3, 3.88, 1.3, slide_spec["input"], name="input", size=SMALL_SIZE)
+    add_code_box(slide, 8.95, 2.3, 3.88, 1.3, slide_spec["input"], name="input", size=SMALL_SIZE, wrap=True)
     label = "פלט צפוי (נמדד)" if slide_spec["output_kind"] == "measured" else "פלט צפוי (להמחשה)"
     add_text(slide, 8.95, 3.75, 3.88, 0.4, label, SMALL_SIZE + 2, accent, bold=True, name="output_label")
-    add_code_box(slide, 8.95, 4.2, 3.88, 1.75, slide_spec["expected_output"], name="output", size=SMALL_SIZE)
+    add_code_box(slide, 8.95, 4.2, 3.88, 1.75, slide_spec["expected_output"], name="output", size=SMALL_SIZE, wrap=True)
     if slide_spec.get("depends_on"):
         add_text(slide, 8.95, 6.05, 3.88, 0.4, f"ממשיך את שקופית {slide_spec['depends_on']}",
                  SMALL_SIZE, MIST, name="depends_on")
@@ -287,12 +304,10 @@ def draw_sources(slide, slide_spec, outline):
     known = {source["id"]: source for source in outline["_sources"]}
     lines = [f"{known[i]['title']} - {known[i]['url']}" for i in cited_ids if i in known]
     middle = (len(lines) + 1) // 2
-    for column, (left, part) in enumerate([(0.5, lines[:middle]), (6.75, lines[middle:])]):
-        add_text(slide, left, 1.85, 6.0, 4.9, part, SMALL_SIZE, WHITE, code=False, space_after=4,
-                 name=f"sources_list_{column + 1}")
-        # source titles and URLs are English, so this list is left to right
-        for paragraph in slide.shapes[-1].text_frame.paragraphs:
-            set_direction(paragraph, right_to_left=False)
+    for column, (left, part) in enumerate([(6.75, lines[:middle]), (0.5, lines[middle:])]):
+        box = slide.shapes.add_textbox(Inches(left), Inches(1.85), Inches(6.0), Inches(4.9))
+        box.name = f"sources_list_{column + 1}"
+        fill_english_lines(box.text_frame, part, SMALL_SIZE, WHITE)  # titles and URLs are English
 
 
 TEMPLATES = {"title": draw_title, "bullets": draw_bullets, "concept": draw_bullets, "code": draw_code,
@@ -366,8 +381,10 @@ def build_deck_in(workspace: Path, spec_path: str, output_name: str) -> dict:
 
     result["path"] = f"/{OUTPUT_FOLDER}/{output_file.name}"
     known_source_ids = {source["id"] for source in outline["_sources"]}
+    reference_path = workspace / "skills" / "four-levels-he-deck" / "references" / "levels_reference.md"
+    reference_text = reference_path.read_text(encoding="utf-8") if reference_path.exists() else None
     result["failed_checks"] = (check_saved_file(output_file, outline)
-                               + run_all_checks(outline, output_file, known_source_ids))
+                               + run_all_checks(outline, output_file, known_source_ids, reference_text))
     result["slide_count"] = len(Presentation(str(output_file)).slides)
     result["status"] = "ok" if not result["failed_checks"] else "failed"
     return result

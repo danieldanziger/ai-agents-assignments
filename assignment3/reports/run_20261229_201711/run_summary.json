@@ -1,0 +1,143 @@
+{
+  "run_id": "run_20261229_201711",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash"
+  ],
+  "limits": {
+    "repair_rounds": 2,
+    "builds": 3,
+    "model_calls_per_round": 40,
+    "model_calls_per_run": 100,
+    "minutes": 25
+  },
+  "final_status": "failed",
+  "stop_reason": "error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "builds": [
+    {
+      "round": 0,
+      "output_name": "deck_v1.pptx",
+      "status": "failed",
+      "failed": 25
+    },
+    {
+      "round": 1,
+      "output_name": "deck_v2.pptx",
+      "status": "failed",
+      "failed": 23
+    },
+    {
+      "round": 2,
+      "output_name": "deck_v3.pptx",
+      "status": "failed",
+      "failed": 18
+    }
+  ],
+  "repair_rounds_used": 2,
+  "remaining_problems": [
+    {
+      "check": "completeness",
+      "slide": "s03",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s04",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s05",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s06",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s07",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s08",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s09",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s10",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s11",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s12",
+      "problem": "notes have 17 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s13",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s14",
+      "problem": "notes have 15 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "placeholder text left: '...'"
+    },
+    {
+      "check": "completeness",
+      "slide": "s19",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s20",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s21",
+      "problem": "notes have 18 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 14 words, must be 20-60"
+    }
+  ],
+  "model_calls": 62,
+  "minutes": 7.8,
+  "skill_files_read": [
+    "/skills/four-levels-he-deck/SKILL.md",
+    "/skills/four-levels-he-deck/references/outline_schema.json",
+    "/skills/four-levels-he-deck/references/levels_reference.md"
+  ],
+  "final_files": {
+    "deck": "final/deck.pptx",
+    "outline": "final/outline.json",
+    "built_as": "deck_v3.pptx"
+  },
+  "agent_final_answer": ""
+}

@@ -218,7 +218,6 @@ result = study_agent.invoke(user_message(TASK))
 tools used, in order: ['course_lookup', 'write_file', 'read_file']
 file written: True
 # Study Guide: AI101 - AI Engineering
-- Master Python programming fundamentals as the core prerequisite...
 ```
 
 ### מגבלה, מתי להשתמש ומה באחריות המפתח

@@ -36,6 +36,8 @@ CODE_SHAPE_NAMES = {"code", "input", "output"}
 LEVEL_SLIDE_TYPES = {"concept", "code", "result"}
 PLACEHOLDER = re.compile(r"\bTODO\b|\bTBD\b|\.\.\.|…|lorem ipsum", re.IGNORECASE)
 HEBREW = re.compile(r"[\u0590-\u05FF]")
+LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z_.]{3,}")
+CODE_CHAR_WIDTH = 0.55  # a Consolas character is about 0.55 of the font size wide
 
 
 def problem(check: str, slide_id, text: str) -> dict:
@@ -79,6 +81,24 @@ def text_fields(slide: dict) -> list[str]:
     return texts
 
 
+def check_known_terms(outline: dict, reference_text: str | None) -> list[dict]:
+    """Every English word on a slide must appear in the facts sheet (catches typos like 'checkporter')."""
+    if not reference_text:
+        return []
+    reference = reference_text.lower()
+    problems = []
+    for slide in outline["slides"]:
+        texts = [slide["title"], slide.get("limitation") or "", slide.get("use_when") or ""]
+        texts += (slide.get("bullets") or []) + (slide.get("steps") or [])
+        texts += [cell for row in [slide.get("headers") or []] + (slide.get("rows") or []) for cell in row]
+        unknown = sorted({word.strip(".") for text in texts for word in LATIN_WORD.findall(text)
+                          if word.strip(".").lower() not in reference})
+        if unknown:
+            problems.append(problem("completeness", slide["id"],
+                                    f"terms not found in levels_reference.md (typo or invented?): {', '.join(unknown)}"))
+    return problems
+
+
 def check_completeness(outline: dict, known_source_ids: set[str]) -> list[dict]:
     problems = []
     low, high = LIMITS["notes_words"]
@@ -86,7 +106,7 @@ def check_completeness(outline: dict, known_source_ids: set[str]) -> list[dict]:
         slide_id = slide["id"]
         word_count = len(slide["notes"].split())
         if slide["type"] != "title" and not low <= word_count <= high:
-            problems.append(problem("completeness", slide_id, f"notes have {word_count} words, must be {low}-{high}"))
+            problems.append(problem("completeness", slide_id, f"notes have {word_count} words, must be {low}-{high} (write 3 full sentences, 30-45 words)"))
         if slide["type"] != "title" and not slide["source_ids"]:
             problems.append(problem("completeness", slide_id, "no source_ids"))
         unknown = [i for i in slide["source_ids"] if i not in known_source_ids]
@@ -170,6 +190,15 @@ def check_layout(pptx_path: Path, outline: dict) -> list[dict]:
                 continue
 
             is_code = shape.name in CODE_SHAPE_NAMES
+            if is_code and not shape.text_frame.word_wrap:
+                # code does not wrap, so a long line would run out of its box
+                usable_width = shape.width - shape.text_frame.margin_left - shape.text_frame.margin_right
+                for paragraph in shape.text_frame.paragraphs:
+                    if paragraph.runs and paragraph.runs[0].font.size:
+                        line_width = len(paragraph.text) * CODE_CHAR_WIDTH * paragraph.runs[0].font.size
+                        if line_width > usable_width:
+                            problems.append(problem("layout", slide_id, f"a line in '{shape.name}' is wider than its box"))
+                            break
             for paragraph in shape.text_frame.paragraphs:
                 if not paragraph.text.strip():
                     continue
@@ -189,6 +218,8 @@ def check_layout(pptx_path: Path, outline: dict) -> list[dict]:
     return problems
 
 
-def run_all_checks(outline: dict, pptx_path: Path, known_source_ids: set[str]) -> list[dict]:
+def run_all_checks(outline: dict, pptx_path: Path, known_source_ids: set[str],
+                   reference_text: str | None = None) -> list[dict]:
     return (check_coverage(outline) + check_completeness(outline, known_source_ids)
+            + check_known_terms(outline, reference_text)
             + check_density(outline) + check_layout(pptx_path, outline))

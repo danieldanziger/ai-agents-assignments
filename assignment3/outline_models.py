@@ -34,7 +34,7 @@ class Slide(BaseModel):
     """One slide. Besides the common fields, each type must fill in:
     bullets/concept: bullets | code: code, input, expected_output, output_kind |
     result: output, output_kind, limitation, use_when | table: headers, rows |
-    diagram: steps | title/sources: nothing extra."""
+    diagram: steps (+ optional diagram_style) | title/sources: nothing extra."""
 
     model_config = ConfigDict(extra="forbid")  # a typo like "note" instead of "notes" fails
 
@@ -65,6 +65,8 @@ class Slide(BaseModel):
     rows: list[list[str]] | None = None
     # diagram
     steps: list[str] | None = None
+    diagram_style: Literal["flow", "layers"] | None = Field(
+        None, description="flow = steps with arrows (default); layers = stacked layers, steps[0] at the bottom.")
 
     @model_validator(mode="after")
     def check_fields_for_type(self):

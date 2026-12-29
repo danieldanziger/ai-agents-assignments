@@ -1,0 +1,364 @@
+{
+  "deck_title": "ארבע רמות ההפשטה ב־LangChain",
+  "language": "he",
+  "slides": [
+    {
+      "id": "s01",
+      "title": "מצגת לדוגמה לבדיקת הבנייה",
+      "level": 0,
+      "type": "title",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": []
+    },
+    {
+      "id": "s02",
+      "title": "מטרות למידה",
+      "level": 0,
+      "type": "bullets",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lecture5"
+      ],
+      "bullets": [
+        "להסביר מה כל רמה חוסכת ומה נשאר באחריות המפתח",
+        "לקרוא דוגמת קוד קצרה מכל רמה ולהבין מה היא מחזירה",
+        "לבחור רמה שמתאימה למשימה ולהסביר למה"
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "ארבע הרמות בנויות זו על זו",
+      "level": 0,
+      "type": "diagram",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lecture5",
+        "docs_deepagents"
+      ],
+      "steps": [
+        "אבני בניין",
+        "תזמור",
+        "סוכן",
+        "מסגרת עבודה"
+      ],
+      "diagram_style": "layers"
+    },
+    {
+      "id": "s04",
+      "title": "רמה 1: מודל, הודעות וכלי",
+      "level": 1,
+      "type": "concept",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab1",
+        "docs_tools"
+      ],
+      "bullets": [
+        "מודל צ'אט מקבל הודעות ומחזיר הודעת AIMessage",
+        "הדקורטור @tool הופך פונקציה לכלי עם שם, תיאור וסכימה",
+        "המודל לא מריץ את הכלי אלא מחזיר בקשה ב־tool_calls",
+        "הקוד שלנו מריץ את הכלי ומחזיר ToolMessage למודל",
+        "לשתי מחלקות המודל באותו ממשק יש invoke ו־bind_tools"
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "רמה 1: המודל מבקש, הקוד מריץ",
+      "level": 1,
+      "type": "code",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab1",
+        "our_examples"
+      ],
+      "code": "@tool\ndef course_lookup(code: str) -> dict:\n    \"\"\"Look up a course in the synthetic course catalog.\"\"\"\n    return COURSE_DATA.get(code.upper(), {\"error\": \"Unknown course\"})\n\nmodel_with_tools = make_model().bind_tools([course_lookup])\nai_message = model_with_tools.invoke(conversation)\nfor call in ai_message.tool_calls:\n    result = course_lookup.invoke(call[\"args\"])\n    reply = ToolMessage(content=str(result), tool_call_id=call[\"id\"])\n    conversation.append(reply)\nfinal_answer = model_with_tools.invoke(conversation)",
+      "input": "What is the prerequisite of AI101?",
+      "expected_output": "tool calls: [('course_lookup',\n  {'code': 'AI101'})]",
+      "output_kind": "measured"
+    },
+    {
+      "id": "s06",
+      "title": "רמה 1: התוצאה והמגבלה",
+      "level": 1,
+      "type": "result",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "our_examples"
+      ],
+      "output": "tool calls: [('course_lookup', {'code': 'AI101'})]\nfinal answer: The prerequisite for AI101 is Python.",
+      "output_kind": "measured",
+      "limitation": "את כל הלולאה כותבים לבד, כולל החזרת התוצאה עם tool_call_id",
+      "use_when": "קריאה אחת או שתיים למודל, כשרוצים שליטה מלאה"
+    },
+    {
+      "id": "s07",
+      "title": "רמה 2: גרף של צעדים",
+      "level": 2,
+      "type": "concept",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab2",
+        "docs_graph_api"
+      ],
+      "bullets": [
+        "הבונה StateGraph מקבל את סכימת ה־State",
+        "צומת הוא פונקציה שמחזירה רק את השדות שהיא משנה",
+        "קשת מותנית בוחרת את הצומת הבא לפי ה־State"
+      ]
+    },
+    {
+      "id": "s08",
+      "title": "רמה 2: אותה שאלה כגרף",
+      "level": 2,
+      "type": "code",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab2",
+        "lecture5",
+        "our_examples"
+      ],
+      "code": "def lookup(state: LookupState) -> dict:\n    facts = COURSE_DATA.get(state[\"course_code\"], {})\n    return {\"facts\": facts}\n\ndef route(state: LookupState) -> str:\n    return \"answer\" if state[\"facts\"] else \"unknown\"\n\nbuilder = StateGraph(LookupState)\nbuilder.add_node(\"lookup\", lookup)\nbuilder.add_node(\"answer\", format_answer)\nbuilder.add_node(\"unknown\", unknown)\nbuilder.add_edge(START, \"lookup\")\nbuilder.add_conditional_edges(\"lookup\", route)\ngraph = builder.compile()",
+      "depends_on": "s05",
+      "input": "{\"course_code\": \"AI101\"}",
+      "expected_output": "AI101 -> AI Engineering: Python",
+      "output_kind": "measured"
+    },
+    {
+      "id": "s09",
+      "title": "רמה 2: התוצאה והמגבלה",
+      "level": 2,
+      "type": "result",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "our_examples"
+      ],
+      "output": "AI101 -> AI Engineering: Python\nZZ999 -> Unknown course code",
+      "output_kind": "measured",
+      "limitation": "כל מסלול צריך לתכנן מראש, ולולאות צריך להגביל",
+      "use_when": "כשסדר הצעדים ידוע וצריך להיות צפוי"
+    },
+    {
+      "id": "s10",
+      "title": "רמה 3: הלולאה מגיעה מוכנה",
+      "level": 3,
+      "type": "concept",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab3",
+        "docs_agents"
+      ],
+      "bullets": [
+        "הפונקציה create_agent בונה את לולאת המודל והכלים",
+        "זיכרון לפי thread_id עם checkpointer",
+        "קוד middleware רץ סביב כל קריאה למודל או לכלי"
+      ]
+    },
+    {
+      "id": "s11",
+      "title": "רמה 3: סוכן עם זיכרון",
+      "level": 3,
+      "type": "code",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab3",
+        "our_examples"
+      ],
+      "code": "agent = create_agent(\n    model=make_model(),\n    tools=[course_lookup],\n    system_prompt=SYSTEM_PROMPT,\n    checkpointer=InMemorySaver(),\n    middleware=[log_tool_calls],\n)\n\nconfig = {\"configurable\": {\"thread_id\": \"student-1\"}}\nquestion = user_message(\"What is the prerequisite of AI101?\")\nfirst = agent.invoke(question, config)\nfollow_up = user_message(\"Which course were we talking about?\")\nsecond = agent.invoke(follow_up, config)",
+      "depends_on": "s05",
+      "input": "What is the prerequisite of AI101?\nWhich course were we talking about?",
+      "expected_output": "answer 2: We were talking about\nAI101 (AI Engineering).",
+      "output_kind": "measured"
+    },
+    {
+      "id": "s12",
+      "title": "רמה 3: התוצאה והמגבלה",
+      "level": 3,
+      "type": "result",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "our_examples",
+        "docs_middleware"
+      ],
+      "output": "  [middleware] course_lookup({'code': 'AI101'})\nanswer 1: The prerequisite for AI101 is Python.\nanswer 2: We were talking about AI101 (AI Engineering).",
+      "output_kind": "measured",
+      "limitation": "המודל מחליט מתי לקרוא לכלי ומתי לעצור, והזיכרון נמחק בסגירה",
+      "use_when": "שאלות עם כלים כשסדר הצעדים לא ידוע מראש"
+    },
+    {
+      "id": "s13",
+      "title": "רמה 4: תכנון, קבצים וסוכני משנה",
+      "level": 4,
+      "type": "concept",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab4",
+        "docs_deepagents",
+        "docs_backends"
+      ],
+      "bullets": [
+        "הכלי write_todos מפרק משימה לצעדים",
+        "כלי קבצים כמו read_file ו־write_file בתוך תיקייה מוגבלת",
+        "הכלי task מפעיל סוכן משנה עם הקשר נפרד",
+        "קובץ SKILL.md נקרא רק כשהוא רלוונטי"
+      ]
+    },
+    {
+      "id": "s14",
+      "title": "רמה 4: סוכן שכותב מדריך לימוד",
+      "level": 4,
+      "type": "code",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lab4",
+        "our_examples"
+      ],
+      "code": "backend = FilesystemBackend(\n    root_dir=str(GUIDE_FOLDER), virtual_mode=True)\n\nstudy_agent = create_deep_agent(\n    model=make_model(),\n    tools=[course_lookup],\n    system_prompt=SYSTEM_PROMPT,\n    backend=backend,\n    middleware=[make_fallback_middleware()],\n)\nresult = study_agent.invoke(user_message(TASK))",
+      "depends_on": "s11",
+      "input": "Write a short study guide\nfor course AI101",
+      "expected_output": "tools used: course_lookup,\nwrite_file, read_file",
+      "output_kind": "measured"
+    },
+    {
+      "id": "s15",
+      "title": "רמה 4: התוצאה והמגבלה",
+      "level": 4,
+      "type": "result",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "our_examples",
+        "docs_deepagents"
+      ],
+      "output": "tools used, in order: ['course_lookup', 'write_file', 'read_file']\nfile written: True\n# Study Guide: AI101 - AI Engineering",
+      "output_kind": "measured",
+      "limitation": "המודל מחליט אם לתכנן, ורוב המדריך נכתב מהידע שלו",
+      "use_when": "משימות עם כמה צעדים שמייצרות קבצים"
+    },
+    {
+      "id": "s16",
+      "title": "השוואה בין הרמות",
+      "level": 0,
+      "type": "table",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lecture5",
+        "our_examples"
+      ],
+      "headers": [
+        "רמה",
+        "מה כותבים",
+        "מה מקבלים",
+        "מתאים ל"
+      ],
+      "rows": [
+        [
+          "אבני בניין",
+          "את כל הלולאה",
+          "מודל, הודעות, כלים",
+          "שליטה מלאה"
+        ],
+        [
+          "StateGraph",
+          "צמתים וקשתות",
+          "הרצה לפי הגרף",
+          "תהליך קבוע"
+        ],
+        [
+          "create_agent",
+          "כלים ו־prompt",
+          "לולאה וזיכרון",
+          "שאלות עם כלים"
+        ],
+        [
+          "create_deep_agent",
+          "כלים ו־backend",
+          "תכנון וקבצים",
+          "משימה ארוכה"
+        ]
+      ]
+    },
+    {
+      "id": "s17",
+      "title": "איך בוחרים רמה",
+      "level": 0,
+      "type": "bullets",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "docs_deepagents",
+        "docs_agents"
+      ],
+      "bullets": [
+        "מתחילים מהרמה הנמוכה שמספיקה למשימה",
+        "סדר קבוע וידוע מתאים ל־StateGraph",
+        "משימה ארוכה עם קבצים מתאימה ל־create_deep_agent"
+      ]
+    },
+    {
+      "id": "s18",
+      "title": "איך נוצרה המצגת",
+      "level": 0,
+      "type": "diagram",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "this_project"
+      ],
+      "steps": [
+        "brief",
+        "Skill",
+        "outline",
+        "build_deck",
+        "בדיקות"
+      ]
+    },
+    {
+      "id": "s19",
+      "title": "ה־Skill ומה הוא קובע",
+      "level": 0,
+      "type": "bullets",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "this_project",
+        "docs_skills"
+      ],
+      "bullets": [
+        "הוא קובע את תוכנית השקופיות ואת כללי התצוגה"
+      ]
+    },
+    {
+      "id": "s20",
+      "title": "הבדיקות וסבבי התיקון",
+      "level": 0,
+      "type": "bullets",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "this_project"
+      ],
+      "bullets": [
+        "בדיקות קוד בודקות כיסוי, שלמות, קובץ ופריסה",
+        "לכל היותר שני סבבי תיקון"
+      ]
+    },
+    {
+      "id": "s21",
+      "title": "סיכום",
+      "level": 0,
+      "type": "bullets",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lecture5"
+      ],
+      "bullets": [
+        "כל רמה חוסכת עבודה אבל לא את האחריות"
+      ]
+    },
+    {
+      "id": "s22",
+      "title": "מקורות",
+      "level": 0,
+      "type": "sources",
+      "notes": "הערה לדוגמה לבדיקת הבנייה בלבד. היא מסבירה בקצרה את מה שמופיע בשקופית, כדי שנוכל לבדוק שההערות נכתבות לקובץ ושהאורך שלהן בטווח של עשרים עד שישים מילים כמו שהמטלה מבקשת.",
+      "source_ids": [
+        "lecture5"
+      ]
+    }
+  ]
+}

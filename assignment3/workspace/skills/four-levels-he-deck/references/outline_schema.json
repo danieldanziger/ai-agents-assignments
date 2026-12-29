@@ -2,7 +2,7 @@
   "$defs": {
     "Slide": {
       "additionalProperties": false,
-      "description": "One slide. Besides the common fields, each type must fill in:\nbullets/concept: bullets | code: code, input, expected_output, output_kind |\nresult: output, output_kind, limitation, use_when | table: headers, rows |\ndiagram: steps | title/sources: nothing extra.",
+      "description": "One slide. Besides the common fields, each type must fill in:\nbullets/concept: bullets | code: code, input, expected_output, output_kind |\nresult: output, output_kind, limitation, use_when | table: headers, rows |\ndiagram: steps (+ optional diagram_style) | title/sources: nothing extra.",
       "properties": {
         "id": {
           "description": "Slide id: s01, s02, ... in order.",
@@ -213,6 +213,23 @@
           ],
           "default": null,
           "title": "Steps"
+        },
+        "diagram_style": {
+          "anyOf": [
+            {
+              "enum": [
+                "flow",
+                "layers"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "flow = steps with arrows (default); layers = stacked layers, steps[0] at the bottom.",
+          "title": "Diagram Style"
         }
       },
       "required": [

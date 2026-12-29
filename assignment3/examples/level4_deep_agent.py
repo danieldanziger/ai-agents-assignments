@@ -34,15 +34,26 @@ def course_lookup(code: str) -> dict:
     return COURSE_DATA.get(code.upper(), {"error": "Unknown course"})
 
 
+SYSTEM_PROMPT = ("You are a course assistant. Plan the work with your todo tool, "
+                 "use course_lookup for course facts, and write the result to a file.")
+TASK = ("Write a short study guide for course AI101 (5 bullet points at most) "
+        "to /study_guide_AI101.md.")
+
+
+def user_message(text: str) -> dict:
+    return {"messages": [{"role": "user", "content": text}]}
+
+
+backend = FilesystemBackend(
+    root_dir=str(GUIDE_FOLDER), virtual_mode=True)
+
 study_agent = create_deep_agent(
     model=make_model(),
     tools=[course_lookup],
-    system_prompt=(
-        "You are a course assistant. Plan the work with your todo tool, "
-        "use course_lookup for course facts, and write the result to a file."
-    ),
-    backend=FilesystemBackend(root_dir=str(GUIDE_FOLDER), virtual_mode=True),
-    middleware=[make_fallback_middleware()],  # if Gemini is busy (503), try the next model
+    system_prompt=SYSTEM_PROMPT,
+    backend=backend,
+    # if Gemini is busy (503), try the next model
+    middleware=[make_fallback_middleware()],
 )
 
 
@@ -53,8 +64,7 @@ def run_without_model():
 
 
 def run_with_model():
-    task = "Write a short study guide for course AI101 (5 bullet points at most) to /study_guide_AI101.md."
-    result = study_agent.invoke({"messages": [{"role": "user", "content": task}]})
+    result = study_agent.invoke(user_message(TASK))
 
     used_tools = [call["name"] for message in result["messages"] for call in getattr(message, "tool_calls", [])]
     print("tools used, in order:", used_tools)

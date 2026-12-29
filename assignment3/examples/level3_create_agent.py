@@ -38,11 +38,20 @@ def log_tool_calls(request, handler):
     return handler(request)
 
 
+SYSTEM_PROMPT = ("You are a course assistant. Use course_lookup for course facts. "
+                 "Answer in one short sentence.")
+
+
+def user_message(text: str) -> dict:
+    return {"messages": [{"role": "user", "content": text}]}
+
+
 agent = create_agent(
     model=make_model(),
     tools=[course_lookup],
-    system_prompt="You are a course assistant. Use course_lookup for course facts. Answer in one short sentence.",
-    checkpointer=InMemorySaver(),  # memory: keeps the conversation per thread_id
+    system_prompt=SYSTEM_PROMPT,
+    # memory: keeps the conversation per thread_id
+    checkpointer=InMemorySaver(),
     middleware=[log_tool_calls],
 )
 
@@ -55,11 +64,13 @@ def run_without_model():
 def run_with_model():
     config = {"configurable": {"thread_id": "student-1"}}
 
-    first = agent.invoke({"messages": [{"role": "user", "content": "What is the prerequisite of AI101?"}]}, config)
+    question = user_message("What is the prerequisite of AI101?")
+    first = agent.invoke(question, config)
     print("answer 1:", first["messages"][-1].text)
 
     # Same thread_id, so the agent remembers the previous question.
-    second = agent.invoke({"messages": [{"role": "user", "content": "Which course were we talking about?"}]}, config)
+    follow_up = user_message("Which course were we talking about?")
+    second = agent.invoke(follow_up, config)
     print("answer 2:", second["messages"][-1].text)
 
 

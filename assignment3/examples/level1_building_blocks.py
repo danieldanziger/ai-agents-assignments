@@ -48,10 +48,12 @@ def run_with_model():
     # Our code runs the tool and sends the result back as a ToolMessage.
     for call in ai_message.tool_calls:
         result = course_lookup.invoke(call["args"])
-        conversation.append(ToolMessage(content=str(result), tool_call_id=call["id"]))
+        reply = ToolMessage(content=str(result), tool_call_id=call["id"])
+        conversation.append(reply)
 
     final_answer = model_with_tools.invoke(conversation)
     print("final answer:", final_answer.text)  # .text joins the text parts of the reply
+
 
 if __name__ == "__main__":
     run_without_model()

@@ -106,6 +106,46 @@
       "type": "official-docs",
       "level": null,
       "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_tools",
+      "title": "LangChain docs - Tools (@tool, tool schemas)",
+      "url": "https://docs.langchain.com/oss/python/langchain/tools",
+      "type": "official-docs",
+      "level": 1,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_middleware",
+      "title": "LangChain docs - Built-in middleware (ModelFallbackMiddleware and others)",
+      "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
+      "type": "official-docs",
+      "level": 3,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_deepagents",
+      "title": "Deep Agents docs - overview (planning, filesystem, subagents)",
+      "url": "https://docs.langchain.com/oss/python/deepagents/overview",
+      "type": "official-docs",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "our_examples",
+      "title": "Our tested examples for this deck (assignment3/examples, run on 2026-12-29)",
+      "url": "local: assignment3/examples/",
+      "type": "project-code",
+      "level": null,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "this_project",
+      "title": "This project's deck pipeline (brief, Skill, outline, build_deck, checks)",
+      "url": "local: assignment3/",
+      "type": "project-code",
+      "level": null,
+      "checked": "2026-12-29"
     }
   ]
 }

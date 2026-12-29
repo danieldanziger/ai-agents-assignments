@@ -33,7 +33,6 @@ the checks, the Skill or the facts sheet, and then the deck was built again by t
 
 ## Manual steps
 
-- **PDF export:** `final/deck.pdf` was exported by hand from PowerPoint (File -> Export -> PDF) from
-  `final/deck.pptx`. Nothing in the deck was changed.
+- **PDF export:** `final/deck.pdf` was exported by hand in WPS Presentation (File -> Export -> PDF) from `final/deck.pptx`. A first export showed `@tool` as `@loot` on slides 4 and 16; the second export was checked page by page and matches the PPTX. Nothing in the deck was changed.
 - **`final/`:** `run_agent.py` copies the last deck and outline there automatically.
 - Hebrew spelling is not checked automatically. We read every slide ourselves after each run.

@@ -21,8 +21,19 @@ After every build, automatic checks run. If something fails, the agent gets the 
 | `workspace/skills/four-levels-he-deck/` | `SKILL.md` + `references/levels_reference.md` (facts sheet) + `outline_schema.json` |
 | `reports/` | One folder per run: `trace.jsonl`, `round_N.json`, `run_summary.json`, plus `failure_cases.json` |
 | `final/` | The final `deck.pptx`, `deck.pdf` and `outline.json` |
-| `tests/` | 63 pytest tests, no model needed |
+| `tests/` | 66 pytest tests, no model needed |
 | `changes.md` | What we changed between runs and why, and the manual steps |
+
+
+## Where the code comes from
+
+| Kind | Files |
+|---|---|
+| Adapted from the course (commit `f940128`) | `examples/level1-4_*.py` (from Labs 1-4, each file says which lab), colors and slide size in `deck_builder.py` (from `slide_kit.py`), the Skill format (from `fleet-slide/SKILL.md`) |
+| New, written for this assignment | `deck_builder.py` (all templates and checks), `checks.py`, `outline_models.py`, `run_agent.py`, `failure_cases.py`, `model_setup.py`, the tests, `SKILL.md` and `levels_reference.md` |
+
+The level 1 slides say "chat model": the course uses `ChatOpenAI`, we ran the same interface with `ChatGoogleGenerativeAI` (Gemini) because it is free. Both have `invoke` and `bind_tools`.
+
 
 ## Install
 
@@ -49,7 +60,7 @@ Copy `assignment3/.env.example` to `assignment3/.env` and fill in the keys. `.en
 **1. Without a model (no key, no cost)**
 
 ```
-uv run pytest assignment3/tests -q                                  # 63 tests
+uv run pytest assignment3/tests -q                                  # 66 tests
 uv run python assignment3/failure_cases.py                          # the 3 planned failures
 uv run python assignment3/deck_builder.py /outline.json deck_local_v1.pptx   # rebuild from the saved outline
 ```
@@ -86,4 +97,4 @@ rejected the big Deep Agent prompt. Timeout is 300 seconds, because the whole ou
 - The checks can't judge if the content is correct. They check structure, length, sources, layout,
   and that every English term exists in the facts sheet. We also looked at every slide ourselves.
 - WPS Office shows mixed Hebrew/English a bit differently than PowerPoint. We tested in both.
-- The PDF was exported by hand from PowerPoint (see `changes.md`).
+- The PDF was exported by hand in WPS Presentation (see `changes.md`). WPS sometimes breaks a long Hebrew line in the middle of a word in the result cards.

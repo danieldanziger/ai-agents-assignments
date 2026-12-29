@@ -27,7 +27,7 @@ def make_model(model_name: str = MAIN_MODEL) -> ChatGoogleGenerativeAI:
     return ChatGoogleGenerativeAI(
         model=model_name,
         api_key=os.getenv("GEMINI_API_KEY"),
-        timeout=90,
+        timeout=300,  # writing the whole outline is one long answer
         max_retries=2,  # short automatic retry on 429 / 503
     )
 

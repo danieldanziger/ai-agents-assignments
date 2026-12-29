@@ -73,7 +73,8 @@ class Slide(BaseModel):
         required = REQUIRED_BY_TYPE.get(self.type, [])
         missing = [name for name in required if not getattr(self, name)]
         if missing:
-            raise ValueError(f"a {self.type} slide must have: {', '.join(missing)}")
+            raise ValueError(f"a {self.type} slide must have these fields filled in: {', '.join(missing)} "
+                             f"(see the example slides in SKILL.md)")
         return self
 
 
@@ -95,11 +96,22 @@ def validate_outline(path: str | Path) -> tuple[Outline | None, list[str]]:
     try:
         return Outline.model_validate_json(text), []
     except ValidationError as error:
-        messages = []
-        for problem in error.errors():
-            where = ".".join(str(part) for part in problem["loc"]) or "outline"
-            messages.append(f"{where}: {problem['msg']}")
-        return None, messages
+        return None, [readable_error(problem, text) for problem in error.errors()]
+
+
+def readable_error(problem: dict, raw_text: str) -> str:
+    """Turn 'slides.3' into 's04 (concept)' so the agent knows which slide to fix."""
+    location = list(problem["loc"])
+    where = ".".join(str(part) for part in location) or "outline"
+    if len(location) >= 2 and location[0] == "slides" and isinstance(location[1], int):
+        try:
+            slide = json.loads(raw_text)["slides"][location[1]]
+            field = ".".join(str(part) for part in location[2:])
+            where = f"slide {slide.get('id', location[1])} ({slide.get('type', '?')})" + (f" field {field}" if field else "")
+        except (ValueError, KeyError, IndexError, TypeError):
+            pass
+    message = problem["msg"].removeprefix("Value error, ")
+    return f"{where}: {message}"
 
 
 def write_schema_file() -> Path:

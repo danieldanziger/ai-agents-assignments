@@ -1,0 +1,83 @@
+{
+  "run_id": "run_20261229_191005",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash"
+  ],
+  "limits": {
+    "repair_rounds": 2,
+    "builds": 3,
+    "model_calls_per_round": 40,
+    "model_calls_per_run": 100,
+    "minutes": 25
+  },
+  "final_status": "failed",
+  "stop_reason": "error: ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+  "builds": [
+    {
+      "round": 0,
+      "output_name": "deck_v1.pptx",
+      "status": "failed",
+      "failed": 8
+    },
+    {
+      "round": 1,
+      "output_name": "deck_v2.pptx",
+      "status": "failed",
+      "failed": 8
+    }
+  ],
+  "repair_rounds_used": 1,
+  "remaining_problems": [
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.3: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.4: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.6: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.7: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.9: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.10: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.12: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.13: Value error, a code slide must have: input, expected_output, output_kind"
+    }
+  ],
+  "model_calls": 24,
+  "minutes": 3.0,
+  "skill_files_read": [
+    "/skills/four-levels-he-deck/SKILL.md",
+    "/skills/four-levels-he-deck/references/outline_schema.json",
+    "/skills/four-levels-he-deck/references/levels_reference.md"
+  ],
+  "final_files": {},
+  "agent_final_answer": ""
+}

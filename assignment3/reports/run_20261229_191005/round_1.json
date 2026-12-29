@@ -1,0 +1,50 @@
+{
+  "round": 1,
+  "kind": "repair",
+  "output_name": "deck_v2.pptx",
+  "status": "failed",
+  "slide_count": 0,
+  "failed_checks": [
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.3: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.4: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.6: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.7: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.9: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.10: Value error, a code slide must have: input, expected_output, output_kind"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.12: Value error, a concept slide must have: bullets"
+    },
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "slides.13: Value error, a code slide must have: input, expected_output, output_kind"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

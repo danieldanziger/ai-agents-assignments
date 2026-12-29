@@ -1,0 +1,21 @@
+{
+  "round": 1,
+  "kind": "repair",
+  "output_name": "deck_v2.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 19 words, must be 20-60"
+    }
+  ],
+  "changed_slides_since_last_build": [
+    "s03",
+    "s10",
+    "s15",
+    "s19",
+    "s22"
+  ]
+}

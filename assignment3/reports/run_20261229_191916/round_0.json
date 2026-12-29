@@ -1,0 +1,35 @@
+{
+  "round": 0,
+  "kind": "first build",
+  "output_name": "deck_v1.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s10",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "placeholder text left: '...'"
+    },
+    {
+      "check": "completeness",
+      "slide": "s19",
+      "problem": "notes have 19 words, must be 20-60"
+    },
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 16 words, must be 20-60"
+    },
+    {
+      "check": "density",
+      "slide": "s03",
+      "problem": "a diagram step has 30 characters, limit 25"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

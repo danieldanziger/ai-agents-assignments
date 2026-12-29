@@ -55,6 +55,29 @@ description: Create a technical Hebrew presentation explaining the four LangChai
 | s21 | 0 | bullets | סיכום |
 | s22 | 0 | sources | רשימת המקורות |
 
+
+## דוגמה לשקופיות לפי סוג
+כל שדה שמופיע כאן חובה לסוג הזה. שדות אחרים לא מוסיפים (הסכימה דוחה שדות לא מוכרים).
+```json
+{"id": "s07", "title": "רמה 2: גרף של צעדים", "level": 2, "type": "concept",
+ "bullets": ["הבונה StateGraph מקבל את סכימת ה־State", "צומת מחזיר רק את השדות שהוא משנה"],
+ "notes": "20 עד 60 מילים שמסבירות את השקופית ...", "source_ids": ["lab2", "docs_graph_api"]}
+
+{"id": "s08", "title": "רמה 2: אותה שאלה כגרף", "level": 2, "type": "code",
+ "code": "builder = StateGraph(LookupState)\nbuilder.add_node(\"lookup\", lookup)",
+ "depends_on": "s05", "input": "{\"course_code\": \"AI101\"}",
+ "expected_output": "AI101 -> AI Engineering: Python", "output_kind": "measured",
+ "notes": "...", "source_ids": ["lab2", "our_examples"]}
+
+{"id": "s09", "title": "רמה 2: התוצאה והמגבלה", "level": 2, "type": "result",
+ "output": "AI101 -> AI Engineering: Python", "output_kind": "measured",
+ "limitation": "כל מסלול צריך לתכנן מראש", "use_when": "כשסדר הצעדים ידוע מראש",
+ "notes": "...", "source_ids": ["our_examples"]}
+```
+בטבלה: `headers` ו־`rows` (רשימה של שורות, כל שורה רשימה של תאים). בתרשים: `steps`.
+ה־`...` בדוגמה רק מקצר אותה. בתוצר אסור להשאיר `...`.
+
+
 ## כללי תוכן
 - תרחיש אחד לכל המצגת: עוזר קורס עם הקטלוג `COURSE_DATA` (הקורסים `AI101` ו־`DB201`). אותם שמות בכל הרמות.
 - בכל רמה: `concept` מסביר את המנגנון וה־API, `code` מציג דוגמה עם קלט, ו־`result` מציג את הפלט, מגבלה אחת ומתי להשתמש.

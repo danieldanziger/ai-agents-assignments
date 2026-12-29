@@ -343,6 +343,11 @@ def build_deck_in(workspace: Path, spec_path: str, output_name: str) -> dict:
         result["failed_checks"].append({"check": "paths", "slide": None, "problem": str(error)})
         return result
 
+    # keep the outline this build was made from, also when it fails (for the round reports)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    if spec_file.exists():
+        shutil.copyfile(spec_file, output_file.with_name(output_file.stem + "_outline.json"))
+
     parsed, schema_errors = validate_outline(spec_file)
     if schema_errors:
         result["failed_checks"] += [{"check": "schema", "slide": None, "problem": e} for e in schema_errors]
@@ -357,9 +362,7 @@ def build_deck_in(workspace: Path, spec_path: str, output_name: str) -> dict:
     for number, slide_spec in enumerate(outline["slides"], start=1):
         add_slide(presentation, slide_spec, outline, number)
 
-    output_file.parent.mkdir(parents=True, exist_ok=True)
     presentation.save(str(output_file))  # saved once, after all slides were added
-    shutil.copyfile(spec_file, output_file.with_name(output_file.stem + "_outline.json"))
 
     result["path"] = f"/{OUTPUT_FOLDER}/{output_file.name}"
     known_source_ids = {source["id"] for source in outline["_sources"]}

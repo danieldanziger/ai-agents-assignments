@@ -224,3 +224,7 @@ __marimo__/
 
 .github/modernize/
 assignment3/scratch/
+
+# Deep Agents scratch folders
+assignment3/workspace/large_tool_results/
+assignment3/workspace/conversation_history/

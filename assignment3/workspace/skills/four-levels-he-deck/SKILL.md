@@ -42,7 +42,7 @@ description: Create a technical Hebrew presentation explaining the four LangChai
 |---|---|---|---|
 | s01 | 0 | title | כותרת המצגת ושם הקורס |
 | s02 | 0 | bullets | מטרות למידה |
-| s03 | 0 | diagram | ארבע הרמות כשכבות, מאבני בניין ועד מסגרת עבודה |
+| s03 | 0 | diagram | ארבע הרמות כשכבות: `"diagram_style": "layers"`, והשלב הראשון ב־`steps` הוא השכבה התחתונה (אבני בניין) |
 | s04-s06 | 1 | concept, code, result | אבני בניין: מודל, הודעות, `@tool` |
 | s07-s09 | 2 | concept, code, result | תזמור: `StateGraph` |
 | s10-s12 | 3 | concept, code, result | סוכן: `create_agent` |

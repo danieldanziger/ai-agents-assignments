@@ -1,0 +1,95 @@
+{
+  "created": "2026-12-29T18:28:44",
+  "outline_used": "tests/sample_outline.json",
+  "cases": [
+    {
+      "case": "missing level",
+      "what_we_broke": "slides s13-s15 were labelled level 3 instead of level 4",
+      "broken_build": {
+        "status": "failed",
+        "slide_count": 22,
+        "failed_checks": [
+          {
+            "check": "coverage",
+            "slide": null,
+            "problem": "level 4 is missing a code, concept, result slide"
+          }
+        ]
+      },
+      "how_it_was_handled": "build_deck returned status 'failed' with a coverage error. The slides were fixed in the outline and the next version was built.",
+      "after_fix": {
+        "status": "ok",
+        "slide_count": 22,
+        "failed_checks": []
+      }
+    },
+    {
+      "case": "output path outside the folder",
+      "what_we_broke": "output_name was '../outside.pptx'",
+      "broken_build": {
+        "status": "failed",
+        "slide_count": 0,
+        "failed_checks": [
+          {
+            "check": "paths",
+            "slide": null,
+            "problem": "output_name must be a file name like deck_v1.pptx, got: '../outside.pptx'"
+          }
+        ]
+      },
+      "file_written_outside": false,
+      "how_it_was_handled": "build_deck rejected the name before building anything, so no file was written. The build was repeated with a plain file name.",
+      "after_fix": {
+        "status": "ok",
+        "slide_count": 22,
+        "failed_checks": []
+      }
+    },
+    {
+      "case": "layout violation",
+      "what_we_broke": "slide s07 got 8 bullets, one of them longer than 90 characters",
+      "broken_build": {
+        "status": "failed",
+        "slide_count": 22,
+        "failed_checks": [
+          {
+            "check": "density",
+            "slide": "s07",
+            "problem": "8 bullets, limit 5"
+          },
+          {
+            "check": "density",
+            "slide": "s07",
+            "problem": "a bullet has 105 characters, limit 90"
+          },
+          {
+            "check": "layout",
+            "slide": "s07",
+            "problem": "shape 'marker_7' is outside the slide"
+          },
+          {
+            "check": "layout",
+            "slide": "s07",
+            "problem": "shape 'bullet_7' is outside the slide"
+          },
+          {
+            "check": "layout",
+            "slide": "s07",
+            "problem": "shape 'marker_8' is outside the slide"
+          },
+          {
+            "check": "layout",
+            "slide": "s07",
+            "problem": "shape 'bullet_8' is outside the slide"
+          }
+        ]
+      },
+      "how_it_was_handled": "build_deck returned status 'failed' with density errors for s07. The text was cut (not the font size) and the next version was built.",
+      "after_fix": {
+        "status": "ok",
+        "slide_count": 22,
+        "failed_checks": []
+      }
+    }
+  ]
+}

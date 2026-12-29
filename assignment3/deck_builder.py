@@ -21,6 +21,7 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
+from checks import run_all_checks
 from outline_models import validate_outline
 
 WORKSPACE = Path(__file__).resolve().parent / "workspace"
@@ -361,7 +362,9 @@ def build_deck_in(workspace: Path, spec_path: str, output_name: str) -> dict:
     shutil.copyfile(spec_file, output_file.with_name(output_file.stem + "_outline.json"))
 
     result["path"] = f"/{OUTPUT_FOLDER}/{output_file.name}"
-    result["failed_checks"] = check_saved_file(output_file, outline)
+    known_source_ids = {source["id"] for source in outline["_sources"]}
+    result["failed_checks"] = (check_saved_file(output_file, outline)
+                               + run_all_checks(outline, output_file, known_source_ids))
     result["slide_count"] = len(Presentation(str(output_file)).slides)
     result["status"] = "ok" if not result["failed_checks"] else "failed"
     return result

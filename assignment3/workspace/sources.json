@@ -1,0 +1,111 @@
+{
+  "checked_on": "2026-12-29",
+  "course_commit": "f940128bf4bd671159a85ff9cdecb18faebbe300",
+  "note": "Course files are pinned to the commit above. Code taken or adapted from them keeps a reference to its source id.",
+  "sources": [
+    {
+      "id": "lab1",
+      "title": "Lab 1 - building blocks (ChatOpenAI, messages, @tool)",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/1_lab1.ipynb",
+      "type": "course-notebook",
+      "level": 1,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "lab2",
+      "title": "Lab 2 - LangGraph StateGraph",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/2_lab2.ipynb",
+      "type": "course-notebook",
+      "level": 2,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "lab3",
+      "title": "Lab 3 - create_agent, memory and middleware",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/3_lab3.ipynb",
+      "type": "course-notebook",
+      "level": 3,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "lab4",
+      "title": "Lab 4 - Deep Agents, backends, skills and sub-agents",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/4_lab4.ipynb",
+      "type": "course-notebook",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "slide_kit",
+      "title": "slide_kit.py - python-pptx slide helper from the course",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/slide_kit.py",
+      "type": "course-code",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "fleet_skill",
+      "title": "fleet-slide SKILL.md - the course example Skill",
+      "url": "https://github.com/ed-donner/agents/blob/f940128bf4bd671159a85ff9cdecb18faebbe300/4_langchain_langgraph/sandbox/skills/fleet-slide/SKILL.md",
+      "type": "course-code",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "lecture5",
+      "title": "Lecture 5 slides - LangChain and LangGraph (course material, slides 3-65)",
+      "url": "local: course lecture file (not public)",
+      "type": "lecture",
+      "level": null,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_graph_api",
+      "title": "LangGraph docs - Graph API (State, nodes, edges, reducers)",
+      "url": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+      "type": "official-docs",
+      "level": 2,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_agents",
+      "title": "LangChain docs - Agents (create_agent)",
+      "url": "https://docs.langchain.com/oss/python/langchain/agents",
+      "type": "official-docs",
+      "level": 3,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_skills",
+      "title": "Deep Agents docs - Skills",
+      "url": "https://docs.langchain.com/oss/python/deepagents/skills",
+      "type": "official-docs",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_backends",
+      "title": "Deep Agents docs - Backends (FilesystemBackend, virtual_mode)",
+      "url": "https://docs.langchain.com/oss/python/deepagents/backends",
+      "type": "official-docs",
+      "level": 4,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_pptx",
+      "title": "python-pptx documentation",
+      "url": "https://python-pptx.readthedocs.io/en/latest/",
+      "type": "official-docs",
+      "level": null,
+      "checked": "2026-12-29"
+    },
+    {
+      "id": "docs_git_tag",
+      "title": "Git documentation - git tag",
+      "url": "https://git-scm.com/docs/git-tag",
+      "type": "official-docs",
+      "level": null,
+      "checked": "2026-12-29"
+    }
+  ]
+}

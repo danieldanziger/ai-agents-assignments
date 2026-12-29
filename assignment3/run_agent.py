@@ -151,6 +151,43 @@ def make_limited_build_tool(recorder: RunRecorder):
     return build_deck
 
 
+# fields that hold a list; the agent sends them as a JSON list in a string
+LIST_FIELDS = {"bullets", "steps", "headers", "rows", "source_ids"}
+
+
+@tool
+def update_slide(slide_id: str, field: str, value: str) -> str:
+    """Change one field of one slide in /outline.json. Use this for every repair.
+
+    slide_id: for example "s05".
+    field: for example "notes", "code", "expected_output", "title".
+    value: the new text. For bullets, steps, headers, rows or source_ids send a JSON list,
+           for example '["first bullet", "second bullet"]'.
+    """
+    # Editing the raw JSON text with edit_file broke the file twice (runs 211524, 220850),
+    # so repairs go through this tool, which always writes valid JSON.
+    outline_path = WORKSPACE / "outline.json"
+    try:
+        outline = json.loads(outline_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return f"error: cannot read /outline.json ({error})"
+    slides = {slide["id"]: slide for slide in outline.get("slides", [])}
+    if slide_id not in slides:
+        return f"error: no slide {slide_id!r}"
+    if field in LIST_FIELDS:
+        try:
+            new_value = json.loads(value)
+        except json.JSONDecodeError:
+            return f"error: {field} must be a JSON list"
+        if not isinstance(new_value, list):
+            return f"error: {field} must be a JSON list"
+    else:
+        new_value = value
+    slides[slide_id][field] = new_value
+    outline_path.write_text(json.dumps(outline, ensure_ascii=False, indent=2), encoding="utf-8")
+    return f"updated {slide_id}.{field}"
+
+
 def build_agent(recorder: RunRecorder, model=None, use_fallback: bool = True):
     middleware = make_trace_middleware(recorder)
     middleware.append(ModelCallLimitMiddleware(run_limit=MODEL_CALLS_PER_ROUND,
@@ -159,7 +196,7 @@ def build_agent(recorder: RunRecorder, model=None, use_fallback: bool = True):
         middleware.append(make_fallback_middleware())
     return create_deep_agent(
         model=model or make_model(),
-        tools=[make_limited_build_tool(recorder)],
+        tools=[make_limited_build_tool(recorder), update_slide],
         system_prompt=SYSTEM_PROMPT,
         backend=FilesystemBackend(root_dir=str(WORKSPACE), virtual_mode=True),
         skills=["/skills/"],

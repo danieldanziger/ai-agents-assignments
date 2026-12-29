@@ -64,7 +64,6 @@ def test_full_loop_with_one_repair_round(temp_run):
     good = json.loads(SAMPLE_OUTLINE.read_text(encoding="utf-8"))
     broken = json.loads(json.dumps(good))
     broken["slides"][4]["notes"] = "קוד קצר"  # planted problem: notes too short on s05
-    fixed_notes = json.dumps({"notes": good["slides"][4]["notes"]}, ensure_ascii=False)[1:-1]
 
     script = [
         tool_call("read_file", {"file_path": "/skills/four-levels-he-deck/SKILL.md"}, 1),
@@ -73,8 +72,8 @@ def test_full_loop_with_one_repair_round(temp_run):
                                  "content": json.dumps(broken, ensure_ascii=False, indent=2)}, 3),
         tool_call("build_deck", {"spec_path": "/outline.json", "output_name": "deck_v1.pptx"}, 4),
         AIMessage(content="Built deck_v1, one check failed."),
-        tool_call("edit_file", {"file_path": "/outline.json", "old_string": '"notes": "קוד קצר"',
-                                "new_string": fixed_notes}, 5),
+        tool_call("update_slide", {"slide_id": "s05", "field": "notes",
+                                   "value": good["slides"][4]["notes"]}, 5),
         tool_call("build_deck", {"spec_path": "/outline.json", "output_name": "deck_v2.pptx"}, 6),
         AIMessage(content="Status ok, /output/deck_v2.pptx, 1 repair round, nothing left."),
     ]
@@ -112,3 +111,19 @@ def test_build_limit_stops_the_loop(temp_run, monkeypatch):
     assert summary["final_status"] == "failed"  # never "ok" while a check fails
     assert summary["remaining_problems"]
     assert len(summary["builds"]) == 1  # the second build was refused by the limit
+
+
+def test_update_slide_keeps_valid_json(temp_run):
+    workspace, _ = temp_run
+    outline = json.loads(SAMPLE_OUTLINE.read_text(encoding="utf-8"))
+    (workspace / "outline.json").write_text(json.dumps(outline, ensure_ascii=False), encoding="utf-8")
+
+    assert run_agent.update_slide.invoke({"slide_id": "s05", "field": "notes", "value": "הערה חדשה"}) == "updated s05.notes"
+    assert run_agent.update_slide.invoke({"slide_id": "s02", "field": "bullets", "value": '["א", "ב"]'}) == "updated s02.bullets"
+    assert run_agent.update_slide.invoke({"slide_id": "s02", "field": "bullets", "value": "not a list"}).startswith("error")
+    assert run_agent.update_slide.invoke({"slide_id": "s99", "field": "notes", "value": "x"}).startswith("error")
+
+    saved = json.loads((workspace / "outline.json").read_text(encoding="utf-8"))
+    slides = {slide["id"]: slide for slide in saved["slides"]}
+    assert slides["s05"]["notes"] == "הערה חדשה"
+    assert slides["s02"]["bullets"] == ["א", "ב"]

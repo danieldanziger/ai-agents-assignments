@@ -1,0 +1,15 @@
+{
+  "round": 2,
+  "kind": "repair",
+  "output_name": "deck_v2.pptx",
+  "status": "failed",
+  "slide_count": 0,
+  "failed_checks": [
+    {
+      "check": "schema",
+      "slide": null,
+      "problem": "outline: Invalid JSON: trailing characters at line 401 column 4"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

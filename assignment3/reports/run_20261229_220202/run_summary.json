@@ -1,0 +1,46 @@
+{
+  "run_id": "run_20261229_220202",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash"
+  ],
+  "limits": {
+    "repair_rounds": 2,
+    "builds": 3,
+    "model_calls_per_round": 40,
+    "model_calls_per_run": 100,
+    "minutes": 25
+  },
+  "final_status": "ok",
+  "stop_reason": "all checks passed",
+  "builds": [
+    {
+      "round": 0,
+      "output_name": "deck_v1.pptx",
+      "status": "failed",
+      "failed": 6
+    },
+    {
+      "round": 1,
+      "output_name": "deck_v2.pptx",
+      "status": "ok",
+      "failed": 0
+    }
+  ],
+  "repair_rounds_used": 1,
+  "remaining_problems": [],
+  "model_calls": 16,
+  "minutes": 1.6,
+  "skill_files_read": [
+    "/skills/four-levels-he-deck/SKILL.md",
+    "/skills/four-levels-he-deck/references/levels_reference.md",
+    "/skills/four-levels-he-deck/references/outline_schema.json"
+  ],
+  "final_files": {
+    "deck": "final/deck.pptx",
+    "outline": "final/outline.json",
+    "built_as": "deck_v2.pptx"
+  },
+  "agent_final_answer": "המצגת נוכחה, אומתה ונבנתה בהצלחה.\n\n- **סטטוס:** תקין (`ok`)\n- **נתיב הקובץ:** `/output/deck_v2.pptx`\n- **מספר שקופיות:** 22\n- **סבבי תיקון:** 1\n- **בעיות שנותרו:** אין"
+}

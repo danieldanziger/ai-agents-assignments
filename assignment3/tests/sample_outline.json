@@ -215,7 +215,7 @@
       "code": "backend = FilesystemBackend(\n    root_dir=str(GUIDE_FOLDER), virtual_mode=True)\n\nstudy_agent = create_deep_agent(\n    model=make_model(),\n    tools=[course_lookup],\n    system_prompt=SYSTEM_PROMPT,\n    backend=backend,\n    middleware=[make_fallback_middleware()],\n)\nresult = study_agent.invoke(user_message(TASK))",
       "depends_on": "s11",
       "input": "Write a short study guide\nfor course AI101",
-      "expected_output": "tools used: course_lookup,\nwrite_file, read_file",
+      "expected_output": "file written: True",
       "output_kind": "measured"
     },
     {

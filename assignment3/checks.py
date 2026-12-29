@@ -81,6 +81,63 @@ def text_fields(slide: dict) -> list[str]:
     return texts
 
 
+# letters from other scripts (Arabic, Cyrillic) that the model sometimes mixes into Hebrew words
+FOREIGN_LETTER = re.compile(r"[\u0600-\u06FF\u0400-\u04FF]")
+
+
+def check_foreign_letters(outline: dict) -> list[dict]:
+    """Hebrew text must not contain letters from another script, like 'המقד' instead of 'המודל'."""
+    problems = []
+    for slide in outline["slides"]:
+        found = sorted({letter for text in text_fields(slide) for letter in FOREIGN_LETTER.findall(text)})
+        if found:
+            problems.append(problem("completeness", slide["id"],
+                                    f"letters from another language in the text: {' '.join(found)}"))
+    return problems
+
+
+def level_section(reference_text: str, level: int) -> str:
+    """The part of levels_reference.md about one level: from '## רמה N' to the next '## ' heading."""
+    start = reference_text.find(f"\n## רמה {level} ")
+    if start == -1:
+        return ""
+    end = reference_text.find("\n## ", start + 1)
+    return reference_text[start:end if end != -1 else None]
+
+
+def non_empty_lines(text: str) -> list[str]:
+    return [line.rstrip() for line in text.splitlines() if line.strip()]
+
+
+def check_level_facts(outline: dict, reference_text: str | None) -> list[dict]:
+    """Code and measured outputs must be copied from the same level in the facts sheet.
+
+    Code: the lines must be one unbroken piece of that level's code (you may cut the end, not the middle).
+    Measured output: every line must appear in that level's section.
+    """
+    if not reference_text:
+        return []
+    problems = []
+    for slide in outline["slides"]:
+        section = level_section(reference_text, slide["level"])
+        if not section:
+            continue
+        if slide.get("code"):
+            code_lines = non_empty_lines(slide["code"])
+            section_lines = non_empty_lines(section)
+            size = len(code_lines)
+            if not any(section_lines[i:i + size] == code_lines for i in range(len(section_lines))):
+                problems.append(problem("completeness", slide["id"],
+                                        f"code is not one unbroken piece of the level {slide['level']} code in levels_reference.md"))
+        if slide.get("output_kind") == "measured":
+            for field in ("expected_output", "output"):
+                missing = [line for line in non_empty_lines(slide.get(field) or "") if line.strip() not in section]
+                if missing:
+                    problems.append(problem("completeness", slide["id"],
+                                            f"measured {field} is not in the level {slide['level']} results: {missing[0]!r}"))
+    return problems
+
+
 def check_known_terms(outline: dict, reference_text: str | None) -> list[dict]:
     """Every English word on a slide must appear in the facts sheet (catches typos like 'checkporter')."""
     if not reference_text:
@@ -221,5 +278,6 @@ def check_layout(pptx_path: Path, outline: dict) -> list[dict]:
 def run_all_checks(outline: dict, pptx_path: Path, known_source_ids: set[str],
                    reference_text: str | None = None) -> list[dict]:
     return (check_coverage(outline) + check_completeness(outline, known_source_ids)
-            + check_known_terms(outline, reference_text)
+            + check_known_terms(outline, reference_text) + check_foreign_letters(outline)
+            + check_level_facts(outline, reference_text)
             + check_density(outline) + check_layout(pptx_path, outline))

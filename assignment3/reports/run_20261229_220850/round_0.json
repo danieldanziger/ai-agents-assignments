@@ -1,0 +1,30 @@
+{
+  "round": 0,
+  "kind": "first build",
+  "output_name": "deck_v1.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s18",
+      "problem": "terms not found in levels_reference.md (typo or invented?): Checks"
+    },
+    {
+      "check": "completeness",
+      "slide": "s05",
+      "problem": "code is not one unbroken piece of the level 1 code in levels_reference.md"
+    },
+    {
+      "check": "completeness",
+      "slide": "s08",
+      "problem": "code is not one unbroken piece of the level 2 code in levels_reference.md"
+    },
+    {
+      "check": "completeness",
+      "slide": "s15",
+      "problem": "measured output is not in the level 4 results: \"tools used: ['course_lookup', 'write_file', 'read_file']\""
+    }
+  ],
+  "changed_slides_since_last_build": []
+}

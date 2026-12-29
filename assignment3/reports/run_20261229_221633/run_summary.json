@@ -1,0 +1,40 @@
+{
+  "run_id": "run_20261229_221633",
+  "model": "gemini-3.5-flash-lite",
+  "fallback_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.8-flash"
+  ],
+  "limits": {
+    "repair_rounds": 2,
+    "builds": 3,
+    "model_calls_per_round": 40,
+    "model_calls_per_run": 100,
+    "minutes": 25
+  },
+  "final_status": "ok",
+  "stop_reason": "all checks passed",
+  "builds": [
+    {
+      "round": 0,
+      "output_name": "deck_v1.pptx",
+      "status": "ok",
+      "failed": 0
+    }
+  ],
+  "repair_rounds_used": 0,
+  "remaining_problems": [],
+  "model_calls": 5,
+  "minutes": 0.3,
+  "skill_files_read": [
+    "/skills/four-levels-he-deck/SKILL.md",
+    "/skills/four-levels-he-deck/references/levels_reference.md",
+    "/skills/four-levels-he-deck/references/outline_schema.json"
+  ],
+  "final_files": {
+    "deck": "final/deck.pptx",
+    "outline": "final/outline.json",
+    "built_as": "deck_v1.pptx"
+  },
+  "agent_final_answer": "המצגת נוצרה בהצלחה ונבנתה לקובץ `/output/deck_v1.pptx` (22 שקופיות, סטטוס `ok` ללא שגיאות בבדיקות)."
+}

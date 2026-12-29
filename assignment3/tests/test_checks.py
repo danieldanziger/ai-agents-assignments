@@ -176,3 +176,26 @@ def test_three_planned_failures_are_caught_and_handled():
         assert case["broken_build"]["failed_checks"], case["case"]
         assert case["after_fix"]["status"] == "ok", case["case"]
     assert cases[1]["file_written_outside"] is False
+
+
+def test_foreign_letters_are_caught(outline):
+    import checks
+    outline["slides"][3]["bullets"][0] = "המقד מחזיר tool_calls"
+    problems = checks.check_foreign_letters(outline)
+    assert [p["slide"] for p in problems] == ["s04"]
+    assert checks.check_foreign_letters(json.loads(SAMPLE_OUTLINE.read_text(encoding="utf-8"))) == []
+
+
+def test_level_facts_catch_wrong_output_and_broken_code(outline):
+    from checks import check_level_facts
+    reference = (ASSIGNMENT_DIR / "workspace" / "skills" / "four-levels-he-deck" / "references"
+                 / "levels_reference.md").read_text(encoding="utf-8")
+    assert check_level_facts(outline, reference) == []
+    slides = {slide["id"]: slide for slide in outline["slides"]}
+    # the level 2 output on a level 1 slide
+    slides["s05"]["expected_output"] = "AI101 -> AI Engineering: Python"
+    # a line taken out of the middle of the level 2 code
+    code_lines = slides["s08"]["code"].splitlines()
+    slides["s08"]["code"] = "\n".join(code_lines[:2] + code_lines[3:])
+    problems = check_level_facts(outline, reference)
+    assert sorted(p["slide"] for p in problems) == ["s05", "s08"]

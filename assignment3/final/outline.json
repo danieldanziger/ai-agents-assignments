@@ -4,24 +4,24 @@
   "slides": [
     {
       "id": "s01",
-      "title": "ארבע רמות ההפשטה ב־LangChain ו־LangGraph",
+      "title": "קורס פיתוח סוכנים: מבט מעמיק על ארבע רמות",
       "level": 0,
       "type": "title",
-      "notes": "ברוכים הבאים לסקירה של ארבע רמות הפיתוח. נכיר את הכלים מהרמה הבסיסית ביותר ועד למסגרת עבודה מלאה. נעבור על דוגמאות מתוך קורס הפיתוח שלנו.",
+      "notes": "ברוכים הבאים למצגת על ארבע רמות ההפשטה. נלמד איך לבנות מערכות בינה מלאכותית מאבני בניין ועד מסגרות עבודה. נלווה דוגמה אחידה של עוזר קורסים בכל הרמות.",
       "source_ids": ["lecture5"]
     },
     {
       "id": "s02",
-      "title": "מטרות הלמידה בקורס",
+      "title": "מטרות הלמידה במצגת",
       "level": 0,
       "type": "bullets",
       "bullets": [
-        "להסביר מה כל רמה חוסכת ומה נשאר באחריות המפתח",
-        "לקרוא דוגמת קוד קצרה מכל רמה ולהבין מה היא מחזירה",
-        "לבחור את הרמה שמתאימה למשימה ולהסביר למה"
+        "להכיר את ארבע רמות ההפשטה ב־LangChain ו־LangGraph לעומק",
+        "להבין מה כל רמה חוסכת למפתח ומה נשאר באחריותו",
+        "ללמוד לבחור את הרמה המתאימה ביותר למשימה שלכם"
       ],
-      "notes": "בסוף המצגת תדעו לבחור את הכלי הנכון לכל משימה. נבין בדיוק מה הספרייה עושה לבד ומה דורש כתיבה שלנו. נשתמש בדוגמה רציפה של עוזר קורס לאורך כל הדרך.",
-      "source_ids": ["lecture5", "this_project"]
+      "notes": "נלמד להכיר את ארבע רמות ההפשטה ב־LangChain ו־LangGraph לעומק. נבין מה כל רמה חוסכת למפתח ומה נשאר באחריותו. לסיום נלמוד לבחור את הרמה המתאימה ביותר למשימה שלכם.",
+      "source_ids": ["lecture5"]
     },
     {
       "id": "s03",
@@ -35,65 +35,63 @@
         "מסגרת עבודה"
       ],
       "diagram_style": "layers",
-      "notes": "המבנה בנוי כשכבות התומכות זו בזזו. אבני הבניין נמצאות בתשתית הבסיסית ביותר של המערכת. מסגרת העבודה העליונה יושבת על גבי כל הרמות שמתחתיה.",
-      "source_ids": ["lecture5", "docs_deepagents"]
+      "notes": "ארבע הרמות בנויות זו על גבי זו כמערכת שכבות. מלמטה נמצאות אבני הבניין הבסיסיות של מודלים והודעות. מעליהן שוכנת שכבת התזמור, הסוכן, ולבסוף מסגרת העבודה המלאה.",
+      "source_ids": ["lecture5", "docs_agents", "docs_deepagents"]
     },
     {
       "id": "s04",
-      "title": "רמה 1: אבני בניין — מודל, הודעות וכלים",
+      "title": "רמה 1: אבני בניין - מודל, הודעות וכלים",
       "level": 1,
       "type": "concept",
       "bullets": [
         "מודל צ'אט מקבל רשימת הודעות ומחזיר הודעת AIMessage",
-        "הדקורטור tool הופך פונקציית Python לסכימה שהמודל קורא",
-        "bind_tools מצרף את סכימות הכלים לכל קריאה למודל",
-        "המכניקה דורשת כתיבת לולאה ידנית להרצת הכלים והחזרתם"
+        "הדקורטור @tool הופך פונקציית Python לסכימה שהמודל קורא",
+        "bind_tools מצרף את סכימות הכלים ומחזיר tool_calls להרצה"
       ],
-      "notes": "ברמה הראשונה אנו שולטים בכל שורת קוד שרצה. המודל מחזיר בקשת כלי ואנו מריצים אותה בעצמנו. זו השליטה הבסיסית ביותר לפני שימוש בספריות ניהול.",
+      "notes": "ברמה הראשונה אנו משתמשים באבני הבניין הישירות של מודלים והודעות. מודל הצ'אט מקבל רשימת הודעות ומחזיר הודעת AIMessage. הדקורטור @tool הופך פונקציה לסכימה מובנת שהמודל יודע לקרוא.",
       "source_ids": ["lab1", "docs_tools", "lecture5"]
     },
     {
       "id": "s05",
-      "title": "רמה 1: קוד קריאת הכלי הידנית",
+      "title": "רמה 1: קוד הפעלת כלי ידנית",
       "level": 1,
       "type": "code",
-      "code": "@tool\ndef course_lookup(code: str) -> dict:\n    \"\"\"Look up a course in the synthetic course catalog.\"\"\"\n    return COURSE_DATA.get(code.upper(), {\"error\": \"Unknown course\"})\n\nmodel_with_tools = make_model().bind_tools([course_lookup])\nai_message = model_with_tools.invoke(conversation)\nfor call in ai_message.tool_calls:\n    result = course_lookup.invoke(call[\"args\"])\n    reply = ToolMessage(content=str(result), tool_call_id=call[\"id\"])\n    conversation.append(reply)",
+      "code": "@tool\ndef course_lookup(code: str) -> dict:\n    \"\"\"Look up a course in the synthetic course catalog.\"\"\"\n    return COURSE_DATA.get(code.upper(), {\"error\": \"Unknown course\"})\n\nmodel_with_tools = make_model().bind_tools([course_lookup])\nai_message = model_with_tools.invoke(conversation)\nfor call in ai_message.tool_calls:\n    result = course_lookup.invoke(call[\"args\"])\n    reply = ToolMessage(content=str(result), tool_call_id=call[\"id\"])\n    conversation.append(reply)\nfinal_answer = model_with_tools.invoke(conversation)",
       "depends_on": null,
       "input": "What is the prerequisite of AI101?",
       "expected_output": "AI101: {'name': 'AI Engineering', 'prerequisite': 'Python'}",
       "output_kind": "measured",
-      "notes": "הקוד מראה כיצד מקושר הכלי למודל בצורה מפורשת. אנו עוברים על בקשות הכלים בלולאה ומחזירים הודעת ToolMessage. כך נראית התשתית שמאחורי הקלעים בכל רמה גבוהה.",
+      "notes": "קטע הקוד מציג את החיבור הישיר בין המודל לכלי course_lookup. אנו מריצים את המודל, מזהים את קריאות הכלים ומחזירים הודעת ToolMessage. כך אנו שולטים באופן מלא בכל שלב בלולאה.",
       "source_ids": ["lab1", "our_examples"]
     },
     {
       "id": "s06",
-      "title": "רמה 1: התוצאה והמגבלה",
+      "title": "רמה 1: תוצאה, מגבלה ושימוש",
       "level": 1,
       "type": "result",
       "output": "tool calls: [('course_lookup', {'code': 'AI101'})]\nfinal answer: The prerequisite for AI101 is Python.",
       "output_kind": "measured",
-      "limitation": "את כל הלולאה וניהול ההיסטוריה כותבים לבד מהתחלה",
-      "use_when": "כשרוצים שליטה מלאה ולהבין את המכניקה שמתחת",
-      "notes": "התוצאה מציגה את קריאת הכלי הישירה והמענה הסופי של המודל. החיסרון הוא שכל לוגיקת הלולאה באחריות המפתח המלאה. מומלץ להשתמש בזה רק כשנדרשת שליטה מוחלטת.",
+      "limitation": "את כל הלולאה כותבים לבד כולל טיפול בהיסטוריה וחתימות מחשבה",
+      "use_when": "כשרוצים שליטה מלאה וקריאה אחת או שתיים למודל",
+      "notes": "התוצאה מציגה את זיהוי קריאת הכלי ואת התשובה הסופית המדויקת. המגבלה המרכזית היא הצורך לכתוב את כל לולאת ההודעות בעצמנו. רמה זו מתאימה כאשר נדרשת שליטה מלאה בתהליך.",
       "source_ids": ["lab1", "our_examples"]
     },
     {
       "id": "s07",
-      "title": "רמה 2: תזמור תהליכים עם StateGraph",
+      "title": "רמה 2: תזמור עם StateGraph",
       "level": 2,
       "type": "concept",
       "bullets": [
-        "הבונה StateGraph מקבל את סכימת ה־State המשותפת",
-        "צומת הוא פונקציית Python שמחזירה רק את השדות ששינתה",
-        "קשתות מותנות מפעילות פונקציית ניתוב לפי מצב ה־State",
-        "הריצה מובנית וצפויה ללא הפתעות במסלול הריצה"
+        "StateGraph מנהל State משותף המעודכן על ידי פונקציות צמתים",
+        "צומת מקבל את ה־State ומחזיר רק את השדות שעבר שינוי",
+        "קשתות מותנות מפעילות פונקציית ניתוב לבחירת הצומת הבא בגרף"
       ],
-      "notes": "ברמה השנייה אנו עוברים לניהול תהליכים מובנה באמצעות גרף. כל צעד מוגדר מראש וידוע בדיוק לאן הוא ממשיך. זה נותן סדר מוחלט ויציבות בתהליכי העבודה.",
+      "notes": "רמת התזמור משתמשת ב־StateGraph כדי לנהל תהליך עבודה מובנה. הגרף מקבל סכימת State משותפת שכל צומת קורא ומעדכן. קשתות מותנות מאפשרות לנותב את זרימת המידע בצורה צפויה.",
       "source_ids": ["lab2", "docs_graph_api", "lecture5"]
     },
     {
       "id": "s08",
-      "title": "רמה 2: קוד הגרף והניתוב",
+      "title": "רמה 2: קוד הגדרת גרף וניתוב",
       "level": 2,
       "type": "code",
       "code": "def lookup(state: LookupState) -> dict:\n    facts = COURSE_DATA.get(state[\"course_code\"], {})\n    return {\"facts\": facts}\n\ndef route(state: LookupState) -> str:\n    return \"answer\" if state[\"facts\"] else \"unknown\"\n\nbuilder = StateGraph(LookupState)\nbuilder.add_node(\"lookup\", lookup)\nbuilder.add_node(\"answer\", format_answer)\nbuilder.add_node(\"unknown\", unknown)\nbuilder.add_edge(START, \"lookup\")\nbuilder.add_conditional_edges(\"lookup\", route)\ngraph = builder.compile()",
@@ -101,19 +99,20 @@
       "input": "graph.invoke({\"course_code\": \"AI101\", \"facts\": {}, \"answer\": \"\"})",
       "expected_output": "AI101 -> AI Engineering: Python",
       "output_kind": "measured",
-      "notes": "הקוד מגדיר את הצמתים והקשתות המותנות המנהלות את זרימת המידע. הנתונים עוברים דרך State משותף שמעדכן את התשובה. מבנה זה מאפשר בדיקה קלה של כל רכיב בנפרד.",
+      "notes": "הקוד מגדיר את צומת החיפוש ואת פונקציית הניתוב המותנית בגרף. אנו מחברים את הצמתים באמצעות StateGraph ומהדרים את המבנה. כך נוצר מסלול ריצה מוגדר מראש ללא הפתעות.",
       "source_ids": ["lab2", "lecture5", "our_examples"]
     },
     {
       "id": "s09",
-      "title": "רמה 2: התוצאה והמגבלה",
+      "title": "רמה 2: תוצאה, מגבלה ושימוש",
       "level": 2,
       "type": "result",
       "output": "AI101 -> AI Engineering: Python\nZZ999 -> Unknown course code",
       "output_kind": "measured",
-      "limitation": "כל מסלול ותנאי ניתוב חייבים להיות מתכוננים מראש",
+      "limitation": "כל מסלול ריצה וניתוב חייב להיות מתוכנן ומוגדר מראש",
       "use_when": "כשסדר הצעדים ידוע מראש ונדרשת התנהגות צפויה",
-      "notes": "התוצאה מדגימה מענה מדויק לקורס קיים או הודעת שגיאה מובנית. המגבלה המרכזית היא שאין גמישות למסלולים שלא תכננו מראש. מתאים מאוד לתהליכים עסקיים קבועים מראש.",
+      "output_kind": "measured",
+      "notes": "התוצאה מציגה את פעולת הגרף עבור קורס תקין ושגוי. המגבלה היא שכל מסלול חייב להיות מתוכנן מראש בקוד. רמה זו מתאימה כאשר סדר הפעולות קבוע ודטרמיניסטי לחלוטין.",
       "source_ids": ["our_examples"]
     },
     {
@@ -122,76 +121,74 @@
       "level": 3,
       "type": "concept",
       "bullets": [
-        "הפונקציה create_agent בונה סוכן שמריץ מודל וכלים בלולאה",
-        "checkpointer עם thread_id שומר את זיכרון השיחה לאורך זמן",
-        "Middleware מאפשר הוספת רישום ומודלי גיבוי סביב הקריאות",
-        "המודל עצמו מחליט מתי לקרוא לכלי ומתי לתת תשובה סופית"
+        "create_agent אורז מודל, כלים ו־system_prompt לתוך לולאת גרף",
+        "checkpointer משמר זיכרון שיחה מתמשך באמצעות thread_id",
+        "Middleware מוסף סביב קריאות מודל וכלי לניהול וגיבוי"
       ],
-      "notes": "ברמה השלישית אנו משחררים את השליטה הידנית ונותנים למודל להחליט אילו כלים להפעיל. המערכת דואגת לניהול הזיכרון וללולאת הריצה באופן אוטומטי לחלוטין. זה פותח פתח ליישומים דינמיים.",
-      "source_ids": ["lab3", "docs_agents", "lecture5"]
+      "notes": "רמה 3 מציגה את create_agent שבונה סוכן אוטומטי מבוסס גרף. הספרייה מספקת את לולאת הכלים והזיכרון באופן מובנה. מנגנוני ה־Middleware מאפשרים הוספת תכונות כמו גיבוי מודל ורישום לוגים.",
+      "source_ids": ["lab3", "docs_agents", "docs_middleware", "lecture5"]
     },
     {
       "id": "s11",
-      "title": "רמה 3: קוד יצירת הסוכן והזיכרון",
+      "title": "רמה 3: קוד יצירת סוכן וזיכרון",
       "level": 3,
       "type": "code",
       "code": "agent = create_agent(\n    model=make_model(),\n    tools=[course_lookup],\n    system_prompt=SYSTEM_PROMPT,\n    checkpointer=InMemorySaver(),\n    middleware=[log_tool_calls],\n)\n\nconfig = {\"configurable\": {\"thread_id\": \"student-1\"}}\nquestion = user_message(\"What is the prerequisite of AI101?\")\nfirst = agent.invoke(question, config)\nfollow_up = user_message(\"Which course were we talking about?\")\nsecond = agent.invoke(follow_up, config)",
       "depends_on": "s08",
-      "input": "Two sequential questions with thread_id student-1",
-      "expected_output": "answer 2: We were talking about AI101 (AI Engineering).",
+      "input": "Two sequential questions in the same thread_id",
+      "expected_output": "answer 1: The prerequisite for AI101 is Python.\nanswer 2: We were talking about AI101 (AI Engineering).",
       "output_kind": "measured",
-      "notes": "הקוד מגדיר סוכן הכולל זיכרון פנימי ומנגנון רישום קריאות. השאלה השנייה מתייחסת להקשר של השאלה הראשונה בזכות ה־thread_id. כך הסוכן שומר רציפות בשיחה עם המשתמש.",
+      "notes": "הקוד יוצר את הסוכן עם זיכרון פנימי ומספק לו את כלי החיפוש. אנו מריצים שתי שאלות רצופות באותו thread_id כדי לנצל את הזיכרון. הסוכן מבין את ההקשר ומשיב בהתאם.",
       "source_ids": ["lab3", "lecture5", "our_examples"]
     },
     {
       "id": "s12",
-      "title": "רמה 3: התוצאה והמגבלה",
+      "title": "רמה 3: תוצאה, מגבלה ושימוש",
       "level": 3,
       "type": "result",
-      "output": "[middleware] course_lookup({'code': 'AI101'})\nanswer 1: The prerequisite for AI101 is Python.\nanswer 2: We were talking about AI101 (AI Engineering).",
+      "output": "  [middleware] course_lookup({'code': 'AI101'})\nanswer 1: The prerequisite for AI101 is Python.\nanswer 2: We were talking about AI101 (AI Engineering).",
       "output_kind": "measured",
-      "limitation": "הזיכרון נשמר בזיכרון הראשי בלבד ומתאפס בסגירת התוכנית",
-      "use_when": "למעצי שיחה ושאלות עם כלים כשסדר הצעדים אינו ידוע",
-      "notes": "הפלט מראה את פעולת ה־middleware שרושמת את הקריאה ואת התשובה העוקבת. המגבלה היא שהמידע נשמר זמנית בלבד עד לסיום ריצת התוכנית. לכן נדרשת רמה מתקדמת יותר לשמירת קבצים.",
+      "limitation": "המודל מחליט אוטונומית מתי לקרוא לכלי והזיכרון נשמר בזיכרון בלבד",
+      "use_when": "לשאלות ותשובות עם כלים כשסדר הצעדים אינו ידוע מראש",
+      "notes": "התוצאה מדגימה את פעילות ה־Middleware ואת שמירת ההקשר בשיחה. המגבלה היא שהמודל מקבל את ההחלטות באוטונומיה מלאה. רמה זו אידיאלית לממשקי שיחה חכמים המשלבים כלים.",
       "source_ids": ["lab3", "docs_middleware", "our_examples"]
     },
     {
       "id": "s13",
-      "title": "רמה 4: מסגרת עבודה לסוכן עם create_deep_agent",
+      "title": "רמה 4: מסגרת עבודה עם create_deep_agent",
       "level": 4,
       "type": "concept",
       "bullets": [
         "create_deep_agent מוסיף כלים מובנים לתכנון, קבצים וסוכני משנה",
-        "FilesystemBackend מגביל את גישת הקבצים לתיקייה מוגדרת מראש",
-        "כלי ה־write_todos מאפשר פירוק משימות ארוכות לשלבים קטנים",
-        "Skills מאפשרים טעינת הנחיות ממוקדות לפי צורך המשימה"
+        "FilesystemBackend מגביל את הסוכן לתיקייה וירטואלית מוגדרת",
+        "Skills מאפשרים טעינת קובצי הוראות והנחיות לפי הצורך"
       ],
-      "notes": "ברמה הרביעית והמתקדמת ביותר אנו יוצרים סוכן שיכול לתכנן, לכתוב קבצים ולהשתמש בסוכני משנה. הכלים המובנים מאפשרים לו לטפל במשימות מורכבות וארוכות טווח באופן אוטונומי.",
-      "source_ids": ["lab4", "docs_deepagents", "docs_backends", "lecture5"]
+      "notes": "רמה 4 מציגה את create_deep_agent למשימות מורכבות וארוכות. היא מוסיפה כלים מובנים לתכנון משימות, ניהול קבצים והפעלת סוכני משנה. מנגנון ה־Backend שומר את הקבצים בסביבה מבוקרת.",
+      "source_ids": ["lab4", "docs_deepagents", "docs_backends", "docs_skills", "lecture5"]
     },
     {
       "id": "s14",
-      "title": "רמה 4: קוד הפעלת ה־Deep Agent",
+      "title": "רמה 4: קוד הפעלת סוכן עמוק",
       "level": 4,
       "type": "code",
       "code": "backend = FilesystemBackend(\n    root_dir=str(GUIDE_FOLDER), virtual_mode=True)\n\nstudy_agent = create_deep_agent(\n    model=make_model(),\n    tools=[course_lookup],\n    system_prompt=SYSTEM_PROMPT,\n    backend=backend,\n    middleware=[make_fallback_middleware()],\n)\nresult = study_agent.invoke(user_message(TASK))",
       "depends_on": "s11",
-      "input": "Write a short study guide for course AI101 to /study_guide_AI101.md",
-      "expected_output": "file written: True # Study Guide: AI101 - AI Engineering",
+      "input": "Write a short study guide for course AI101 to /study_guide_AI101.md.",
+      "expected_output": "# Study Guide: AI101 - AI Engineering",
       "output_kind": "measured",
-      "notes": "הקוד מחבר את ה־backend לתיקייה ויוצר סוכן עמוק עם גישה לקבצים. הסוכן מפעיל את הכלים הנדרשים כדי לבצע את המשימה ולשמור את הקובץ. כל הפעילות מוגבלת בצורה בטוחה לתיקיית היעד.",
+      "notes": "הקוד מגדיר FilesystemBackend וירטואלי ומפעיל את הסוכן העמוק על משימת כתיבת מדריך. הסוכן מקבל גישה לכלים מובנים יחד עם כלי החיפוש שלנו. התוצאה נשמרת ישירות לקובץ בתיקייה.",
       "source_ids": ["lab4", "our_examples"]
     },
     {
       "id": "s15",
-      "title": "רמה 4: התוצאה והמגבלה",
+      "title": "רמה 4: תוצאה, מגבלה ושימוש",
       "level": 4,
       "type": "result",
       "output": "tools used, in order: ['course_lookup', 'write_file', 'read_file']\nfile written: True\n# Study Guide: AI101 - AI Engineering",
       "output_kind": "measured",
-      "limitation": "רצף הכלים והחלטות התכנון תלויים במודל ועשויים להשתנות",
-      "use_when": "למשימות ארוכות טווח הכוללות כתיבת קבצים ותכנון צעדים",
-      "notes": "התוצאה מראה את רצף הכלים שהופעלו בפועל עד לכתיבת הקובץ בהצלחה. המגבלה היא שהמודל מחליט לבד אילו כלים להפעיל ולא תמיד משתמש בכל כלי התכנון. לכן יש לבדוק תמיד את הקבצים שנוצרו.",
+      "limitation": "רצף הכלים והשימוש בתכנון עשויים להשתנות בין הרצות שונות",
+      "use_when": "למשימות ארוכות ומורכבות הדורשות כתיבת קבצים ותכנון צעדים",
+      "notes": "התוצאה מראה את סדר השימוש בכלים ואת כתיבת קובץ המדריך בהצלחה. המגבלה היא שחלק מההחלטות תלויות בשיקול דעת המודל. רמה זו מתאימה למשימות פיתוח עתירות קבצים.",
       "source_ids": ["docs_deepagents", "docs_backends", "our_examples"]
     },
     {
@@ -201,7 +198,7 @@
       "type": "table",
       "headers": [
         "רמה",
-        "מה כותבים לבד",
+        "מה כותבים בעצמנו",
         "מה הספרייה נותנת",
         "מתאים ל"
       ],
@@ -209,7 +206,7 @@
         [
           "1. אבני בניין",
           "את כל הלולאה",
-          "מודל, הודעות, tool",
+          "מודל, הודעות, @tool",
           "קריאה פשוטה ושליטה"
         ],
         [
@@ -225,32 +222,31 @@
           "שאלות עם כלים"
         ],
         [
-          "4. deep_agent",
+          "4. create_deep_agent",
           "כלים, prompt, backend",
-          "תכנון, קבצים, סוכנים",
+          "תכנון, קבצים, סוכני משנה",
           "משימה ארוכה עם קבצים"
         ]
       ],
-      "notes": "הטבלה מסכמת את ההבדלים המרכזיים בין ארבע רמות הפיתוח. ככל שעולים ברמה, הספרייה לוקחת על עצמה יותר תהליכי תשתית. יש לבחור את הרמה הנמוכה ביותר שמספקת את צרכי המשימה.",
+      "notes": "הטבלה משווה בין ארבע הרמות מבחינת אחריות המפתח, רכיבי הספרייה ותחומי השימוש. ברמה הראשונה אנו כותבים את כל הלולאה בעצמנו. ברמות המתקדמות הספרייה מספקת תשתית ניהול ותכנון מתקדמת.",
       "source_ids": ["lecture5", "our_examples"]
     },
     {
       "id": "s17",
-      "title": "איך בוחרים רמה נכונה למשימה",
+      "title": "איך בוחרים את הרמה המתאימה",
       "level": 0,
       "type": "bullets",
       "bullets": [
-        "מתחילים מהרמה הנמוכה ביותר שמספיקה כדי לפתור את הבעיה",
-        "עבור סדר צעדים קבוע מראש וידוע תמיד בוחרים ב־StateGraph",
-        "עבור שאלות דינמיות עם כלים שאין להם סדר קבוע משתמשים ב־create_agent",
-        "עבור משימות ארוכות עם כתיבת קבצים מרובים בוחרים ב־create_deep_agent"
+        "סדר צעדים קבוע וידוע מראש ממומש בצורה מיטבית באמצעות StateGraph",
+        "שאלות משתמש מול כלים בסדר דינמי מתאימות ל־create_agent",
+        "משימות ארוכות המייצרות קבצים ודורשות תכנון דורשות create_deep_agent"
       ],
-      "notes": "בחירת הרמה צריכה להיות מושכלת ומדויקת לפי דרישות הפרויקט. רמה גבוהה יותר אינה בהכרח טובה יותר לכל משימה פשוטה. תמיד נשארת באחריותנו בדיקת האבטחה והתקינות.",
+      "notes": "בחירת הרמה מתבצעת לפי מורכבות המשימה ודרישות הבקרה. עבור תהליך דטרמיניסטי נבחר ב־StateGraph. לשאלות דינמיות נשתמש ב־create_agent, ולמשימות קבצים מורכבות ב־create_deep_agent.",
       "source_ids": ["docs_deepagents", "docs_agents", "lecture5"]
     },
     {
       "id": "s18",
-      "title": "איך נוצרה המצגת הזו באופן אוטומטי",
+      "title": "איך נוצרה מצגת זו באמצעות הסוכן",
       "level": 0,
       "type": "diagram",
       "steps": [
@@ -261,21 +257,20 @@
         "בדיקות"
       ],
       "diagram_style": "flow",
-      "notes": "המצגת נבנתה באמצעות צינור אוטומטי המבוסס על סוכן חכם. הסוכן קרא את הבריף וההנחיות, יצר את קובץ המבנה והריץ את כלי הבנייה. בסיום בוצעו בדיקות איכות אוטומטיות לוידוא התקינות.",
+      "notes": "התרשים מתאר את תהליך יצירת המצגת האוטומטי. התחלנו מבריף מוגדר, הפעלנו Skill ייעודי, יצרנו outline מובנה והרצנו את build_deck. לאחר מכן בוצעו בדיקות איכות ותיקונים אוטומטיים.",
       "source_ids": ["this_project", "lab4", "slide_kit"]
     },
     {
       "id": "s19",
-      "title": "תפקידו של ה־Skill בבניית המצגת",
+      "title": "תפקיד ה־Skill המקצועי בתהליך",
       "level": 0,
       "type": "bullets",
       "bullets": [
-        "ה־Skill מגדיר את שלבי העבודה המדויקים ואת כללי התוכן",
-        "הוא מספק את דף העובדות הטכני המכיל את כל קטעי הקוד המאושרים",
-        "הוא קובע את מבנה השקופיות ואת סכימת JSON הנדרשת לבדיקה",
-        "הוא מונע המצאת מידע ומחייב הסתמכות על מקורות הקורס בלבד"
+        "ה־Skill מגדיר את מבנה הקבצים, דרישות התוכן וכללי הסכימה",
+        "הוא מנחה את יצירת קובץ ה־outline בצורה מדויקת",
+        "הוא קובע את מכשולי הבדיקה ומספר סבבי התיקון המותרים"
       ],
-      "notes": "הנחיות ה־Skill מבטיחות עבודה עקבית ומדויקת על פי חומרי הקורס. בזכותו כל קטעי הקוד והמונחים הטכניים תואמים בדיוק את המעבדות. זהו הבסיס המקצועי ליצירת התוכן.",
+      "notes": "קובץ ה־Skill מרכז את ההנחיות המקצועיות לבניית המצגת. הוא מגדיר את מבנה ה־outline, כללי התוכן ומגבלות הצפיפות. בזכותו הסוכן יודע לייצר תוצר תקני שעומד בכל הדרישות.",
       "source_ids": ["this_project", "fleet_skill"]
     },
     {
@@ -284,46 +279,46 @@
       "level": 0,
       "type": "bullets",
       "bullets": [
-        "כלי הבנייה מריץ בדיקות קפדניות על מבנה, כותרות ומגבלות צפיפות",
-        "הערות המרצה נבדקות לאורך מדויק של שלושה משפטים ו־30 עד 45 מילים",
-        "במקרה של שגיאות, הסוכן מתקן נקודתית את הקובץ לפי דוח הבדיקה",
-        "תהליך זה מבטיח מצגת תקנית שעוברת את כל בקרות האיכות בהצלחה"
+        "המערכת בודקת שלמות מזהים, כיסוי מקורות ואורך הערות מרצה",
+        "בדיקות התוכן מוודאות התאמה למונחים המופיעים בדף העובדות",
+        "במקרה של כשלים מתבצעים עד שני סבבי תיקון ממוקדים ב־outline"
       ],
-      "notes": "המערכת מוודאת שכל שקופית עומדת בכללי העיצוב והתוכן הנוקשים ביותר. דוח הבדיקות מציג את השגיאות ומאפשר תיקון מהיר ומדויק. כך אנו מגיעים לתוצר סופי מושלם.",
+      "notes": "תהליך הבדיקה האוטומטי מוודא את תקינות המבנה והתוכן. הוא בודק את מזהי המקורות, אורך הערות המרצה והתאמת המונחים. אם נמצאו שגיאות, מבוצעים סבבי תיקון ממוקדים עד לקבלת תוצאה מושלמת.",
       "source_ids": ["this_project", "slide_kit"]
     },
     {
       "id": "s21",
-      "title": "סיכום ומבט לעתיד",
+      "title": "סיכום ומבט קדימה לפיתוח סוכנים",
       "level": 0,
       "type": "bullets",
       "bullets": [
-        "הכרנו את ארבע רמות הפיתוח מ־ChatOpenAI ועד ל־Deep Agents",
-        "ראינו כיצד כל רמה חוסכת קוד ומעניקה יותר אוטונומיה למערכת",
-        "למדנו לבחור את הרמה המתאימה ביותר לפי אופי המשימה הנדרשת",
-        "ראינו הדגמה של בניית מצגת מקצועית ואוטומטית לחלוטין"
+        "ארבע הרמות מעניקות גמישות מלאה מפיתוח ידני ועד מסגרות עבודה",
+        "התחילו תמיד מהרמה הנמוכה ביותר שמספקת מענה למשימה שלכם",
+        "הקפידו על ניהול קבצים, זיכרון ובדיקות יסודיות בכל מערכת"
       ],
-      "notes": "סקרנו את הארכיטקטורה המלאה של פיתוח סוכנים מודרניים בקורס. כעת יש בידיכם את הכלים לבחור נכון ולפתח מערכות חכמות ויציבות. בהצלחה בהמשך הפיתוח!",
-      "source_ids": ["lecture5", "this_project"]
+      "notes": "לסיכום, ארבע רמות ההפשטה מאפשרות לנו לבנות מערכות בינה מלאכותית בהתאמה מדויקת לצורך. תמיד עדיף להתחיל מהרמה הפשוטה ביותר ולהתקדם לפי הצורך. שילוב זיכרון ובדיקות מבטיח מערכות יציבות.",
+      "source_ids": ["lecture5", "our_examples"]
     },
     {
       "id": "s22",
-      "title": "רשימת מקורות",
+      "title": "מקורות מידע וחומרי עזר",
       "level": 0,
       "type": "sources",
-      "notes": "המצגת מבוססת על חומרי מעבדות הקורס הרשמיים ותיעוד ספריות LangChain ו־LangGraph. כל קטעי הקוד נלקחו מדוגמאות קוד אמיתיות שהורצו בהצלחה. רשימת המקורות המלאה זמינה במערכת הקורס.",
+      "notes": "רשימת המקורות כוללת את מעבדות הקורס, תיעוד רשמי של LangChain ו־LangGraph ודוגמאות הפרויקט. כל המידע הטכני והקוד במצגת מבוססים על מקורות אלו בלבד.",
       "source_ids": [
         "lab1",
         "lab2",
         "lab3",
         "lab4",
-        "lecture5",
         "docs_tools",
         "docs_graph_api",
         "docs_agents",
         "docs_middleware",
         "docs_deepagents",
         "docs_backends",
+        "docs_skills",
+        "lecture5",
+        "our_examples",
         "this_project"
       ]
     }

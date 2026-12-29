@@ -1,0 +1,40 @@
+{
+  "round": 0,
+  "kind": "first build",
+  "output_name": "deck_v1.pptx",
+  "status": "failed",
+  "slide_count": 22,
+  "failed_checks": [
+    {
+      "check": "completeness",
+      "slide": "s05",
+      "problem": "notes have 19 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s11",
+      "problem": "notes have 19 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s17",
+      "problem": "notes have 17 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s18",
+      "problem": "notes have 18 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s20",
+      "problem": "notes have 19 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    },
+    {
+      "check": "completeness",
+      "slide": "s22",
+      "problem": "notes have 17 words, must be 20-60 (write 3 full sentences, 30-45 words)"
+    }
+  ],
+  "changed_slides_since_last_build": []
+}
